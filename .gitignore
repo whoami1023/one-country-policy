@@ -48,6 +48,9 @@ node_modules/.cache/
 Thumbs.db
 desktop.ini
 
+# Superpowers scratch
+.superpowers/
+
 # Misc
 *.local
 .temp/
