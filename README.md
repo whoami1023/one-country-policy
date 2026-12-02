@@ -32,7 +32,7 @@ npm run dev
 
 登录页：`/login`。登录后普通用户进入 `/app`（国家列表），管理员进入 `/admin/users`。管理员还可以在 `/admin/countries` 新增国家。
 
-点击国家卡片进入 `/countries/:code` 国别简报页。当前为框架页，版式与交互已就绪、内容为占位；接入真实内容时替换 `web/src/content/brief.ts` 的数据来源即可，页面组件无需改动。
+点击国家卡片进入 `/countries/:code` 期次列表，再点某一期进入 `/countries/:code/:issue` 国别简报页。当前为框架页，版式与交互已就绪、内容为占位；接入真实内容时替换 `web/src/content/brief.ts` 的数据来源即可，页面组件无需改动。
 
 ## Production
 

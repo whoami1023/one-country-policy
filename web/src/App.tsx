@@ -6,6 +6,7 @@ import { AdminCountriesPage } from "./pages/AdminCountriesPage.js";
 import { AdminUsersPage } from "./pages/AdminUsersPage.js";
 import { CountriesPage } from "./pages/CountriesPage.js";
 import { CountryBriefPage } from "./pages/CountryBriefPage.js";
+import { CountryIssuesPage } from "./pages/CountryIssuesPage.js";
 import { LoginPage } from "./pages/LoginPage.js";
 
 function RootRedirect() {
@@ -31,6 +32,14 @@ export default function App() {
       />
       <Route
         path="/countries/:code"
+        element={
+          <RequireAuth>
+            <CountryIssuesPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/countries/:code/:issue"
         element={
           <RequireAuth>
             <CountryBriefPage />

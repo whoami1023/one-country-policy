@@ -74,6 +74,16 @@ export type CountryBrief = {
   sections: BriefSection[];
 };
 
+export type IssueSummary = {
+  id: string;
+  label: string;
+  dateRange: string;
+  headline: string;
+  summary: string;
+  tags: BriefTag[];
+  points: number;
+};
+
 const ENGLISH_NAMES: Record<string, string> = {
   TZ: "TANZANIA",
   EG: "EGYPT",
@@ -88,14 +98,62 @@ const ENGLISH_NAMES: Record<string, string> = {
 const PLACEHOLDER = "待接入";
 const PENDING: BriefTag = { label: PLACEHOLDER, tone: "none" };
 
+/** Placeholder issue archive; replace with real per-country issues later. */
+export function buildPlaceholderIssues(_country: {
+  code: string;
+}): IssueSummary[] {
+  return [
+    {
+      id: "2026-w49",
+      label: "2026-W49",
+      dateRange: "11-23 — 11-30",
+      headline: "坦赞铁路三方会谈释放信号",
+      summary:
+        "高层互动与项目机制同步推进，涉华议题集中在铁路、海关与关键矿产三条线。",
+      tags: [
+        { label: "涉华", tone: "new" },
+        { label: "项目", tone: "talk" },
+        { label: "风险", tone: "out" },
+      ],
+      points: 3,
+    },
+    {
+      id: "2026-w48",
+      label: "2026-W48",
+      dateRange: "11-16 — 11-23",
+      headline: "关键矿产机制落地，中资项目无新增",
+      summary:
+        "美方以机制性活动维持存在感，本周无新签或新开工的中资项目。",
+      tags: [
+        { label: "涉华", tone: "new" },
+        { label: "外部", tone: "talk" },
+      ],
+      points: 2,
+    },
+    {
+      id: "2026-w47",
+      label: "2026-W47",
+      dateRange: "11-09 — 11-16",
+      headline: "海关合作会谈，清关时间压缩提上日程",
+      summary:
+        "执行层合作出现新动作，税则与金额尚未披露，需继续跟踪公报。",
+      tags: [
+        { label: "涉华", tone: "new" },
+        { label: "法规", tone: "gap" },
+      ],
+      points: 2,
+    },
+  ];
+}
+
 /**
  * Framework data. Replace this builder with a real content source
  * (API or database) when the briefing content is ready.
  */
-export function buildPlaceholderBrief(country: {
-  code: string;
-  name: string;
-}): CountryBrief {
+export function buildPlaceholderBrief(
+  country: { code: string; name: string },
+  issue?: { label: string; dateRange: string },
+): CountryBrief {
   const code = country.code.toUpperCase();
 
   return {
@@ -103,8 +161,8 @@ export function buildPlaceholderBrief(country: {
     name: country.name,
     nameEn: ENGLISH_NAMES[code] ?? code,
     kicker: "一国一策 · 国别研究",
-    issue: "2026-W49",
-    dateRange: "期次待接入",
+    issue: issue?.label ?? "2026-W49",
+    dateRange: issue?.dateRange ?? "期次待接入",
     deck: "本页为国家简报框架：结构、版式与交互已就绪，具体内容将按周期接入。",
     sections: [
       {

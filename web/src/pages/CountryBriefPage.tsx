@@ -3,7 +3,10 @@ import { Link, useParams } from "react-router";
 
 import { BriefSectionView } from "../components/brief/BriefSections.js";
 import { SiteHeader } from "../components/SiteHeader.js";
-import { buildPlaceholderBrief } from "../content/brief.js";
+import {
+  buildPlaceholderBrief,
+  buildPlaceholderIssues,
+} from "../content/brief.js";
 import { ApiError, countriesApi, type Country } from "../lib/api.js";
 
 function messageOf(error: unknown): string {
@@ -13,6 +16,7 @@ function messageOf(error: unknown): string {
 export function CountryBriefPage() {
   const params = useParams();
   const code = (params["code"] ?? "").toLowerCase();
+  const issueId = (params["issue"] ?? "").toLowerCase();
 
   const [country, setCountry] = useState<Country | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -39,9 +43,23 @@ export function CountryBriefPage() {
     };
   }, [code]);
 
-  const brief = useMemo(
-    () => (country ? buildPlaceholderBrief(country) : null),
+  const issues = useMemo(
+    () => (country ? buildPlaceholderIssues(country) : []),
     [country],
+  );
+  const issueMeta = issues.find((issue) => issue.id === issueId);
+
+  const brief = useMemo(
+    () =>
+      country
+        ? buildPlaceholderBrief(
+            country,
+            issueMeta
+              ? { label: issueMeta.label, dateRange: issueMeta.dateRange }
+              : undefined,
+          )
+        : null,
+    [country, issueMeta],
   );
 
   useEffect(() => {
@@ -98,6 +116,24 @@ export function CountryBriefPage() {
     );
   }
 
+  if (country && !issueMeta) {
+    return (
+      <div className="min-h-screen bg-paper">
+        <SiteHeader wide />
+        <div className="mx-auto max-w-xl px-6 py-24 text-center">
+          <p className="text-[10px] tracking-[0.3em] text-stone-400">ISSUE</p>
+          <h1 className="mt-4 font-serif text-2xl text-ink">期次不存在</h1>
+          <Link
+            to={`/countries/${code}`}
+            className="mt-6 inline-block rounded-md bg-ink px-5 py-2.5 text-sm text-white transition hover:bg-ink-soft"
+          >
+            返回期次列表
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   if (!brief) {
     return (
       <div className="min-h-screen bg-paper">
@@ -129,12 +165,23 @@ export function CountryBriefPage() {
         />
 
         <div className="relative mx-auto max-w-6xl px-6 pt-5 pb-9">
-          <Link
-            to="/app"
-            className="text-xs text-white/45 underline-offset-4 transition hover:text-white hover:underline"
+          <nav
+            aria-label="面包屑"
+            className="flex flex-wrap items-center gap-2 text-xs text-white/40"
           >
-            ← 返回国家列表
-          </Link>
+            <Link to="/app" className="transition hover:text-white">
+              国家列表
+            </Link>
+            <span className="text-white/20">/</span>
+            <Link
+              to={`/countries/${code}`}
+              className="transition hover:text-white"
+            >
+              {brief.name}
+            </Link>
+            <span className="text-white/20">/</span>
+            <span className="text-white/70">{brief.issue}</span>
+          </nav>
 
           <div className="mt-6 flex items-end justify-between gap-8">
             <div className="min-w-0">
