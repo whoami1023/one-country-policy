@@ -1,6 +1,10 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import express from "express";
 
 import { requireSameOrigin } from "./auth/middleware.js";
+import { env } from "./env.js";
 import { adminUsersRouter } from "./routes/admin-users.js";
 import { authRouter } from "./routes/auth.js";
 
@@ -17,6 +21,29 @@ export function createApp(): express.Express {
 
   app.use("/api/auth", authRouter);
   app.use("/api/admin/users", adminUsersRouter);
+
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "接口不存在" });
+  });
+
+  if (env.isProduction) {
+    const webRoot = path.resolve(process.cwd(), "dist/web");
+
+    if (existsSync(webRoot)) {
+      const indexHtml = path.join(webRoot, "index.html");
+
+      app.use(express.static(webRoot, { index: false, maxAge: "1h" }));
+
+      // Client-side routing: send index.html for any non-API GET request.
+      app.use((req, res, next) => {
+        if (req.method !== "GET" && req.method !== "HEAD") {
+          next();
+          return;
+        }
+        res.sendFile(indexHtml);
+      });
+    }
+  }
 
   app.use((_req, res) => {
     res.status(404).json({ error: "接口不存在" });

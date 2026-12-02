@@ -1,62 +1,95 @@
 # one-country-policy
 
+「深度报道 · 一国一策」的编辑后台：账号注册登录、管理员对普通用户的管理。
+
 ## Requirements
 
 - Node.js >= 22
 - npm >= 10
-- Docker (for the local PostgreSQL instance)
+- Docker（本地 PostgreSQL）
 
 ## Setup
 
 ```bash
 npm install
-cp .env.example .env        # PowerShell: Copy-Item .env.example .env
-npm run db:up               # start PostgreSQL 17 and wait until healthy
-npm run db:migrate          # apply migrations from drizzle/
+Copy-Item .env.example .env      # macOS/Linux: cp .env.example .env
+npm run db:up                    # 启动 PostgreSQL 17，等健康检查通过
+npm run db:migrate               # 应用 drizzle/ 下的迁移
+npm run seed:admin               # 按 .env 中的 ADMIN_* 创建管理员
 ```
+
+管理员账号只通过脚本创建，公开注册的账号一律是普通用户。
+
+## Development
+
+```bash
+npm run dev
+```
+
+- 前端 http://localhost:5173（Vite，`/api` 代理到 3000）
+- 后端 http://localhost:3000
+
+登录页：`/login`。登录后普通用户进入 `/app`（主页占位），管理员进入 `/admin/users`。
+
+## Production
+
+```bash
+npm run build                    # 编译服务端 + 构建前端到 dist/web
+$env:NODE_ENV="production"; npm start   # macOS/Linux: NODE_ENV=production npm start
+```
+
+生产模式下 Express 直接托管 `dist/web`，非 `/api` 的 GET 请求回退到 `index.html`。部署前务必修改 `ADMIN_PASSWORD`，并使用 HTTPS（此时 Cookie 带 `Secure`）。
 
 ## Scripts
 
 | Command                | Description                                  |
 | ---------------------- | -------------------------------------------- |
-| `npm run dev`          | Run `src/index.ts` with watch mode           |
-| `npm run build`        | Compile TypeScript to `dist/`                |
-| `npm start`            | Run the compiled output                      |
-| `npm run typecheck`    | Type-check without emitting files            |
-| `npm run clean`        | Remove build artifacts                       |
-| `npm run db:up`        | Start the local database (Docker Compose)    |
-| `npm run db:down`      | Stop the local database, keep data           |
-| `npm run db:reset`     | Stop the database and delete its volume      |
-| `npm run db:generate`  | Generate a migration from `src/db/schema.ts` |
-| `npm run db:migrate`   | Apply pending migrations                     |
-| `npm run db:studio`    | Open Drizzle Studio                          |
-| `npm run db:check`     | Verify connectivity and a read/write round trip |
+| `npm run dev`          | 同时启动 API 与 Vite 开发服务器              |
+| `npm run dev:api`      | 只启动 API                                   |
+| `npm run dev:web`      | 只启动前端                                   |
+| `npm run build`        | 编译服务端并构建前端                         |
+| `npm start`            | 运行编译后的服务端                           |
+| `npm run typecheck`    | 服务端与前端类型检查                         |
+| `npm test`             | 运行 Vitest（需要本地数据库）                |
+| `npm run clean`        | 清理构建产物                                 |
+| `npm run db:up`        | 启动本地数据库（Docker Compose）             |
+| `npm run db:down`      | 停止数据库，保留数据                         |
+| `npm run db:reset`     | 停止并删除数据库卷                           |
+| `npm run db:generate`  | 根据 schema 生成迁移                         |
+| `npm run db:migrate`   | 应用迁移                                     |
+| `npm run db:studio`    | 打开 Drizzle Studio                          |
+| `npm run db:check`     | 连通性自检                                   |
+| `npm run seed:admin`   | 创建或升级管理员账号                         |
 
-## Database
+## Environment
 
-PostgreSQL 17 runs in Docker (`docker-compose.yml`) and is configured through
-`DATABASE_URL`. Queries go through [Drizzle ORM](https://orm.drizzle.team/):
+| Variable            | Default                  | 说明                                   |
+| ------------------- | ------------------------ | -------------------------------------- |
+| `DATABASE_URL`      | —                        | 必填，PostgreSQL 连接串                |
+| `PORT`              | `3000`                   | API 端口                               |
+| `APP_ORIGIN`        | `http://localhost:5173`  | 允许的请求来源（CSRF 校验）            |
+| `SESSION_TTL_HOURS` | `168`                    | Session 有效期（小时）                 |
+| `ADMIN_EMAIL`       | —                        | `seed:admin` 使用                      |
+| `ADMIN_PASSWORD`    | —                        | `seed:admin` 使用，至少 8 位           |
+| `ADMIN_NAME`        | `管理员`                 | `seed:admin` 使用                      |
 
-- `src/db/schema.ts` — table definitions (source of truth for migrations)
-- `src/db/client.ts` — pooled connection and `db` instance
-- `drizzle/` — generated SQL migrations, committed to the repo
+## Auth design
 
-Schema change workflow:
-
-```bash
-# 1. edit src/db/schema.ts
-npm run db:generate -- --name add_countries
-npm run db:migrate
-```
-
-`app_meta` is a placeholder table that only exists to prove the wiring works;
-delete it once real tables land.
+- 密码用 `node:crypto` scrypt（N=16384, r=8, p=1, 64 字节）哈希，格式 `scrypt$N$r$p$salt$key`
+- 登录成功后写入 httpOnly + SameSite=Lax 的 `sid` Cookie，Session 以 sha256 哈希存库，可随时吊销
+- 同一 IP + 邮箱 15 分钟内失败 5 次后返回 429
+- 修改类请求校验 `Origin`，不匹配返回 403
+- 停用用户立即失去访问权限；管理员接口仅 `admin` 可访问，且列表不含管理员账号
 
 ## Project layout
 
 ```
-src/        TypeScript sources
-src/db/     Drizzle schema, client, health check
-drizzle/    Generated SQL migrations
-dist/       Build output (git-ignored)
+src/            服务端（Express + Drizzle）
+src/auth/       密码、Session、限流、中间件
+src/routes/     认证与管理员接口
+src/db/         schema、连接、迁移脚本、管理员种子
+web/            前端（Vite + React + Tailwind）
+drizzle/        SQL 迁移
+tests/          Vitest 测试
+dist/           构建产物（git-ignored）
 ```
