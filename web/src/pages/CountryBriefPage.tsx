@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 
 import { BriefSectionView } from "../components/brief/BriefSections.js";
+import { CountryMotif } from "../components/brief/CountryMotif.js";
 import { SiteHeader } from "../components/SiteHeader.js";
 import {
   buildPlaceholderBrief,
@@ -212,13 +213,18 @@ export function CountryBriefPage() {
               </p>
             </div>
 
-            <div className="hidden shrink-0 flex-col items-end lg:flex" aria-hidden="true">
-              <span className="font-serif text-7xl leading-none font-bold text-[#e9c46a]/15">
-                {brief.code}
-              </span>
-              <span className="mt-2 text-[10px] tracking-[0.42em] text-white/25">
-                {brief.nameEn}
-              </span>
+            <div
+              className="hidden shrink-0 flex-col items-end gap-3 lg:flex"
+              aria-hidden="true"
+            >
+              <CountryMotif
+                code={brief.code}
+                className="h-36 w-80 text-white/[0.16]"
+              />
+              <div className="flex items-baseline gap-3 text-white/25">
+                <span className="font-serif text-2xl">{brief.code}</span>
+                <span className="text-[9px] tracking-[0.4em]">{brief.nameEn}</span>
+              </div>
             </div>
           </div>
         </div>
