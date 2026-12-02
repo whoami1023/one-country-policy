@@ -85,6 +85,8 @@ export const authApi = {
 
 export const countriesApi = {
   list: () => api<{ countries: Country[] }>("/api/countries"),
+  get: (code: string) =>
+    api<{ country: Country }>(`/api/countries/${encodeURIComponent(code)}`),
 };
 
 export const adminApi = {

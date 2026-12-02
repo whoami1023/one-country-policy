@@ -5,6 +5,7 @@ import { RequireAuth } from "./components/RequireAuth.js";
 import { AdminCountriesPage } from "./pages/AdminCountriesPage.js";
 import { AdminUsersPage } from "./pages/AdminUsersPage.js";
 import { CountriesPage } from "./pages/CountriesPage.js";
+import { CountryBriefPage } from "./pages/CountryBriefPage.js";
 import { LoginPage } from "./pages/LoginPage.js";
 
 function RootRedirect() {
@@ -25,6 +26,14 @@ export default function App() {
         element={
           <RequireAuth>
             <CountriesPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/countries/:code"
+        element={
+          <RequireAuth>
+            <CountryBriefPage />
           </RequireAuth>
         }
       />

@@ -1,4 +1,4 @@
-import { asc } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { Router } from "express";
 
 import { requireAuth } from "../auth/middleware.js";
@@ -19,4 +19,29 @@ countriesRouter.get("/", requireAuth, async (_req, res) => {
     .orderBy(asc(countries.sortOrder), asc(countries.name));
 
   res.json({ countries: rows });
+});
+
+countriesRouter.get("/:code", requireAuth, async (req, res) => {
+  const rawCode = req.params["code"];
+  const code = (Array.isArray(rawCode) ? (rawCode[0] ?? "") : (rawCode ?? ""))
+    .trim()
+    .toUpperCase();
+
+  const [row] = await db
+    .select({
+      id: countries.id,
+      code: countries.code,
+      name: countries.name,
+      sortOrder: countries.sortOrder,
+    })
+    .from(countries)
+    .where(eq(countries.code, code))
+    .limit(1);
+
+  if (!row) {
+    res.status(404).json({ error: "国家不存在" });
+    return;
+  }
+
+  res.json({ country: row });
 });

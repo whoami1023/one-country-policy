@@ -70,6 +70,35 @@ describe("GET /api/countries", () => {
   });
 });
 
+describe("GET /api/countries/:code", () => {
+  it("requires a logged in user", async () => {
+    const res = await request(createApp()).get("/api/countries/TZ");
+    expect(res.status).toBe(401);
+  });
+
+  it("returns a single country by code", async () => {
+    await makeCountry("TZ", "坦桑尼亚", 1);
+    const user = await makeUser("user");
+    const agent = await loginAs(user.email);
+
+    const res = await agent.get("/api/countries/tz");
+
+    expect(res.status).toBe(200);
+    expect(res.body.country.code).toBe("TZ");
+    expect(res.body.country.name).toBe("坦桑尼亚");
+  });
+
+  it("returns 404 for an unknown code", async () => {
+    const user = await makeUser("user");
+    const agent = await loginAs(user.email);
+
+    const res = await agent.get("/api/countries/ZZ");
+
+    expect(res.status).toBe(404);
+    expect(res.body.error).toBe("国家不存在");
+  });
+});
+
 describe("POST /api/admin/countries", () => {
   it("forbids normal users", async () => {
     const user = await makeUser("user");
