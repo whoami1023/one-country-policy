@@ -80,7 +80,8 @@ $env:NODE_ENV="production"; npm start   # macOS/Linux: NODE_ENV=production npm s
 - 密码用 `node:crypto` scrypt（N=16384, r=8, p=1, 64 字节）哈希，格式 `scrypt$N$r$p$salt$key`
 - 登录成功后写入 httpOnly + SameSite=Lax 的 `sid` Cookie，Session 以 sha256 哈希存库，可随时吊销
 - 同一 IP + 邮箱 15 分钟内失败 5 次后返回 429
-- 修改类请求校验 `Origin`，不匹配返回 403
+- 修改类请求校验 `Origin`，不匹配返回 403；同源请求（`Origin` 与请求的 `Host` 一致）始终放行
+- 开发环境额外放行 `localhost` / `127.0.0.1` / `[::1]` 的任意端口，避免 Vite 代理改写 `Host` 造成误判
 - 停用用户立即失去访问权限；管理员接口仅 `admin` 可访问，且列表不含管理员账号
 
 ## Project layout

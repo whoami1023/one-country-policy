@@ -173,4 +173,17 @@ describe("sessions", () => {
 
     expect(res.status).toBe(200);
   });
+
+  it("accepts loopback origins on other ports outside production", async () => {
+    const app = buildApp();
+    const user = await makeUser();
+
+    const res = await request(app)
+      .post("/login")
+      .set("Host", "localhost:5173")
+      .set("Origin", "http://127.0.0.1:5174")
+      .send({ userId: user.id });
+
+    expect(res.status).toBe(200);
+  });
 });

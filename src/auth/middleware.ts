@@ -61,9 +61,26 @@ function isAllowedOrigin(req: Request): boolean {
 
   if (origin === env.appOrigin) return true;
 
+  let url: URL;
   try {
-    return new URL(origin).host === req.headers.host;
+    url = new URL(origin);
   } catch {
     return false;
   }
+
+  if (url.host === req.headers.host) return true;
+
+  // Dev proxy may rewrite Host; accept any local port in development.
+  if (!env.isProduction && isLoopbackHost(url.hostname)) return true;
+
+  return false;
+}
+
+function isLoopbackHost(hostname: string): boolean {
+  return (
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "::1" ||
+    hostname === "[::1]"
+  );
 }

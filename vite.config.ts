@@ -8,7 +8,9 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      "/api": "http://localhost:3000",
+      // Preserve the browser's Host header so the API's same-origin check
+      // works for localhost, 127.0.0.1 and LAN access alike.
+      "/api": { target: "http://localhost:3000", changeOrigin: false },
     },
   },
   build: {
