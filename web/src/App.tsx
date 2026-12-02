@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router";
 import { useAuth } from "./auth/AuthContext.js";
 import { RequireAuth } from "./components/RequireAuth.js";
 import { AdminCountriesPage } from "./pages/AdminCountriesPage.js";
+import { AdminReportsPage } from "./pages/AdminReportsPage.js";
 import { AdminUsersPage } from "./pages/AdminUsersPage.js";
 import { CountriesPage } from "./pages/CountriesPage.js";
 import { CountryBriefPage } from "./pages/CountryBriefPage.js";
@@ -59,6 +60,14 @@ export default function App() {
         element={
           <RequireAuth role="admin">
             <AdminCountriesPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/admin/reports"
+        element={
+          <RequireAuth role="admin">
+            <AdminReportsPage />
           </RequireAuth>
         }
       />

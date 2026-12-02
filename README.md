@@ -30,9 +30,15 @@ npm run dev
 - 前端 http://localhost:5173（Vite，`/api` 代理到 3000）
 - 后端 http://localhost:3000
 
-登录页：`/login`。登录后普通用户进入 `/app`（国家列表），管理员进入 `/admin/users`。管理员还可以在 `/admin/countries` 新增国家。
+登录页：`/login`。登录后普通用户进入 `/app`（国家列表），管理员进入 `/admin/users`。管理员还可以在 `/admin/countries` 新增国家，在 `/admin/reports` 录入周报。
 
-点击国家卡片进入 `/countries/:code` 期次列表，再点某一期进入 `/countries/:code/:issue` 国别简报页。当前为框架页，版式与交互已就绪、内容为占位；接入真实内容时替换 `web/src/content/brief.ts` 的数据来源即可，页面组件无需改动。
+点击国家卡片进入 `/countries/:code` 期次列表，再点某一期进入 `/countries/:code/:issue` 国别简报页。期次与简报内容全部来自数据库（`reports` 表），页面不再包含硬编码文案。
+
+### 周报录入
+
+管理员在 `/admin/reports` 选择国家 → 点「填入模板」→ 修改 JSON → 「保存并发布」。同一国家、同一 `issueLabel` 再次保存会覆盖原内容；「删除」可移除期次。
+
+顶层字段：`issueLabel`（如 `2026-W49`）、`dateRange`、`headline`、`summary`、`deck`、`tags`、`sections`。`sections` 支持四种类型：`hot` / `topic` / `judgments` / `points`，服务端用 zod 校验，格式错误会返回具体字段路径。
 
 ## Production
 
@@ -93,7 +99,8 @@ $env:NODE_ENV="production"; npm start   # macOS/Linux: NODE_ENV=production npm s
 ```
 src/            服务端（Express + Drizzle）
 src/auth/       密码、Session、限流、中间件
-src/routes/     认证、国家与管理员接口
+src/reports/    周报 JSON 校验与类型
+src/routes/     认证、国家、周报与管理员接口
 src/db/         schema、连接、迁移脚本、种子数据
 web/            前端（Vite + React + Tailwind）
 drizzle/        SQL 迁移

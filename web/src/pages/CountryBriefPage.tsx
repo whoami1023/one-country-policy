@@ -1,14 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 
 import { BriefSectionView } from "../components/brief/BriefSections.js";
 import { CountryMotif } from "../components/brief/CountryMotif.js";
 import { SiteHeader } from "../components/SiteHeader.js";
+import { englishNameFor } from "../content/brief.js";
 import {
-  buildPlaceholderBrief,
-  buildPlaceholderIssues,
-} from "../content/brief.js";
-import { ApiError, countriesApi, type Country } from "../lib/api.js";
+  ApiError,
+  countriesApi,
+  reportsApi,
+  type Country,
+  type ReportDetail,
+} from "../lib/api.js";
 
 function messageOf(error: unknown): string {
   return error instanceof ApiError ? error.message : "网络异常，请稍后再试";
@@ -17,9 +20,10 @@ function messageOf(error: unknown): string {
 export function CountryBriefPage() {
   const params = useParams();
   const code = (params["code"] ?? "").toLowerCase();
-  const issueId = (params["issue"] ?? "").toLowerCase();
+  const issue = (params["issue"] ?? "").toLowerCase();
 
   const [country, setCountry] = useState<Country | null>(null);
+  const [report, setReport] = useState<ReportDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState("s1");
   const [progress, setProgress] = useState(0);
@@ -28,12 +32,14 @@ export function CountryBriefPage() {
   useEffect(() => {
     let cancelled = false;
     setCountry(null);
+    setReport(null);
     setError(null);
 
-    countriesApi
-      .get(code)
-      .then(({ country: row }) => {
-        if (!cancelled) setCountry(row);
+    Promise.all([countriesApi.get(code), reportsApi.get(code, issue)])
+      .then(([countryResponse, reportResponse]) => {
+        if (cancelled) return;
+        setCountry(countryResponse.country);
+        setReport(reportResponse.report);
       })
       .catch((caught: unknown) => {
         if (!cancelled) setError(messageOf(caught));
@@ -42,26 +48,7 @@ export function CountryBriefPage() {
     return () => {
       cancelled = true;
     };
-  }, [code]);
-
-  const issues = useMemo(
-    () => (country ? buildPlaceholderIssues(country) : []),
-    [country],
-  );
-  const issueMeta = issues.find((issue) => issue.id === issueId);
-
-  const brief = useMemo(
-    () =>
-      country
-        ? buildPlaceholderBrief(
-            country,
-            issueMeta
-              ? { label: issueMeta.label, dateRange: issueMeta.dateRange }
-              : undefined,
-          )
-        : null,
-    [country, issueMeta],
-  );
+  }, [code, issue]);
 
   useEffect(() => {
     function onScroll() {
@@ -77,7 +64,7 @@ export function CountryBriefPage() {
   }, []);
 
   useEffect(() => {
-    if (!brief) return;
+    if (!report) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -91,51 +78,41 @@ export function CountryBriefPage() {
       { rootMargin: "-88px 0px -62% 0px" },
     );
 
-    for (const section of brief.sections) {
+    for (const section of report.sections) {
       const element = document.getElementById(section.id);
       if (element) observer.observe(element);
     }
 
     return () => observer.disconnect();
-  }, [brief]);
+  }, [report]);
 
   if (error) {
     return (
       <div className="min-h-screen bg-paper">
         <SiteHeader wide />
         <div className="mx-auto max-w-xl px-6 py-24 text-center">
-          <p className="text-[10px] tracking-[0.3em] text-stone-400">NOT FOUND</p>
+          <p className="text-[10px] tracking-[0.3em] text-stone-400">REPORT</p>
           <h1 className="mt-4 font-serif text-2xl text-ink">{error}</h1>
-          <Link
-            to="/app"
-            className="mt-6 inline-block rounded-md bg-ink px-5 py-2.5 text-sm text-white transition hover:bg-ink-soft"
-          >
-            返回国家列表
-          </Link>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <Link
+              to={`/countries/${code}`}
+              className="rounded-md bg-ink px-5 py-2.5 text-sm text-white transition hover:bg-ink-soft"
+            >
+              返回期次列表
+            </Link>
+            <Link
+              to="/app"
+              className="rounded-md border border-stone-300 px-5 py-2.5 text-sm text-stone-600 transition hover:border-ink hover:text-ink"
+            >
+              国家列表
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
-  if (country && !issueMeta) {
-    return (
-      <div className="min-h-screen bg-paper">
-        <SiteHeader wide />
-        <div className="mx-auto max-w-xl px-6 py-24 text-center">
-          <p className="text-[10px] tracking-[0.3em] text-stone-400">ISSUE</p>
-          <h1 className="mt-4 font-serif text-2xl text-ink">期次不存在</h1>
-          <Link
-            to={`/countries/${code}`}
-            className="mt-6 inline-block rounded-md bg-ink px-5 py-2.5 text-sm text-white transition hover:bg-ink-soft"
-          >
-            返回期次列表
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  if (!brief) {
+  if (!country || !report) {
     return (
       <div className="min-h-screen bg-paper">
         <SiteHeader wide />
@@ -178,38 +155,36 @@ export function CountryBriefPage() {
               to={`/countries/${code}`}
               className="transition hover:text-white"
             >
-              {brief.name}
+              {country.name}
             </Link>
             <span className="text-white/20">/</span>
-            <span className="text-white/70">{brief.issue}</span>
+            <span className="text-white/70">{report.issueLabel}</span>
           </nav>
 
           <div className="mt-6 flex items-end justify-between gap-8">
             <div className="min-w-0">
               <p className="text-[10px] tracking-[0.34em] text-white/40">
-                {brief.kicker}
+                一国一策 · 国别研究
               </p>
               <div className="mt-3 flex items-center gap-4">
                 <span className="relative h-9 w-[3.25rem] shrink-0 overflow-hidden rounded-sm ring-1 ring-white/20">
                   <span
-                    className={`fi fi-${brief.code.toLowerCase()} flag-fill absolute inset-0`}
+                    className={`fi fi-${country.code.toLowerCase()} flag-fill absolute inset-0`}
                     role="img"
-                    aria-label={`${brief.name}国旗`}
+                    aria-label={`${country.name}国旗`}
                   />
                 </span>
                 <h1 className="truncate font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
-                  {brief.name}
+                  {country.name}
                 </h1>
               </div>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-white/55">
-                {brief.deck}
+                {report.deck}
               </p>
               <p className="mt-3 text-[11px] tracking-[0.12em] text-white/30">
-                {brief.issue}
+                {report.issueLabel}
                 <span className="mx-3 text-white/20">/</span>
-                {brief.dateRange}
-                <span className="mx-3 text-white/20">/</span>
-                示例数据 · 待接入
+                {report.dateRange}
               </p>
             </div>
 
@@ -218,12 +193,14 @@ export function CountryBriefPage() {
               aria-hidden="true"
             >
               <CountryMotif
-                code={brief.code}
+                code={country.code}
                 className="h-36 w-80 text-white/[0.16]"
               />
               <div className="flex items-baseline gap-3 text-white/25">
-                <span className="font-serif text-2xl">{brief.code}</span>
-                <span className="text-[9px] tracking-[0.4em]">{brief.nameEn}</span>
+                <span className="font-serif text-2xl">{country.code}</span>
+                <span className="text-[9px] tracking-[0.4em]">
+                  {englishNameFor(country.code)}
+                </span>
               </div>
             </div>
           </div>
@@ -239,7 +216,7 @@ export function CountryBriefPage() {
             <p className="mb-2 pl-3.5 text-[11px] tracking-[0.16em] text-stone-400">
               目录
             </p>
-            {brief.sections.map((section) => {
+            {report.sections.map((section) => {
               const active = activeSection === section.id;
               return (
                 <a
@@ -258,7 +235,7 @@ export function CountryBriefPage() {
           </nav>
 
           <main className="min-w-0">
-            {brief.sections.map((section) => (
+            {report.sections.map((section) => (
               <BriefSectionView key={section.id} section={section} />
             ))}
           </main>

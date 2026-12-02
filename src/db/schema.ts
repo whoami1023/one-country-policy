@@ -5,8 +5,11 @@ import {
   pgTable,
   text,
   timestamp,
+  unique,
   uuid,
 } from "drizzle-orm/pg-core";
+
+import type { StoredSection, StoredTag } from "../reports/schema.js";
 
 /**
  * Placeholder table used to verify the database wiring end to end.
@@ -62,6 +65,32 @@ export const countries = pgTable("countries", {
 
 export type Country = typeof countries.$inferSelect;
 export type NewCountry = typeof countries.$inferInsert;
+
+export const reports = pgTable(
+  "reports",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    countryId: uuid("country_id")
+      .notNull()
+      .references(() => countries.id, { onDelete: "cascade" }),
+    issueLabel: text("issue_label").notNull(),
+    dateRange: text("date_range").notNull(),
+    headline: text("headline").notNull(),
+    summary: text("summary").notNull().default(""),
+    deck: text("deck").notNull().default(""),
+    tags: jsonb("tags").$type<StoredTag[]>().notNull().default([]),
+    sections: jsonb("sections").$type<StoredSection[]>().notNull(),
+    points: integer("points").notNull().default(0),
+    publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    unique("reports_country_issue_unique").on(table.countryId, table.issueLabel),
+  ],
+);
+
+export type Report = typeof reports.$inferSelect;
 
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;

@@ -41,6 +41,9 @@ export function SiteHeader({ wide = false }: { wide?: boolean }) {
               <NavLink to="/admin/countries" className={navClass}>
                 国家管理
               </NavLink>
+              <NavLink to="/admin/reports" className={navClass}>
+                周报录入
+              </NavLink>
             </nav>
           ) : null}
 

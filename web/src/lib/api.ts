@@ -1,5 +1,6 @@
-export type Role = "admin" | "user";
+import type { BriefSection, BriefTag } from "../content/brief.js";
 
+export type Role = "admin" | "user";
 export type AuthUser = {
   id: string;
   email: string;
@@ -28,6 +29,30 @@ export type Country = {
   code: string;
   name: string;
   sortOrder: number;
+};
+
+export type ReportSummary = {
+  id: string;
+  label: string;
+  dateRange: string;
+  headline: string;
+  summary: string;
+  tags: BriefTag[];
+  points: number;
+  publishedAt: string;
+};
+
+export type ReportDetail = {
+  id: string;
+  issueLabel: string;
+  dateRange: string;
+  headline: string;
+  summary: string;
+  deck: string;
+  tags: BriefTag[];
+  points: number;
+  sections: BriefSection[];
+  publishedAt: string;
 };
 
 export class ApiError extends Error {
@@ -89,6 +114,17 @@ export const countriesApi = {
     api<{ country: Country }>(`/api/countries/${encodeURIComponent(code)}`),
 };
 
+export const reportsApi = {
+  list: (code: string) =>
+    api<{ reports: ReportSummary[] }>(
+      `/api/countries/${encodeURIComponent(code)}/reports`,
+    ),
+  get: (code: string, issue: string) =>
+    api<{ report: ReportDetail }>(
+      `/api/countries/${encodeURIComponent(code)}/reports/${encodeURIComponent(issue)}`,
+    ),
+};
+
 export const adminApi = {
   listUsers: (params: { q?: string; page?: number } = {}) => {
     const search = new URLSearchParams();
@@ -118,4 +154,16 @@ export const adminApi = {
       method: "POST",
       body: JSON.stringify(input),
     }),
+
+  saveReport: (code: string, document: unknown) =>
+    api<{ report: { id: string; issueLabel: string; headline: string } }>(
+      `/api/admin/countries/${encodeURIComponent(code)}/reports`,
+      { method: "POST", body: JSON.stringify(document) },
+    ),
+
+  deleteReport: (code: string, issue: string) =>
+    api<void>(
+      `/api/admin/countries/${encodeURIComponent(code)}/reports/${encodeURIComponent(issue)}`,
+      { method: "DELETE" },
+    ),
 };

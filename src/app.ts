@@ -9,6 +9,10 @@ import { adminCountriesRouter } from "./routes/admin-countries.js";
 import { adminUsersRouter } from "./routes/admin-users.js";
 import { authRouter } from "./routes/auth.js";
 import { countriesRouter } from "./routes/countries.js";
+import {
+  adminReportsRouter,
+  countryReportsRouter,
+} from "./routes/reports.js";
 
 export function createApp(): express.Express {
   const app = express();
@@ -22,8 +26,10 @@ export function createApp(): express.Express {
   });
 
   app.use("/api/auth", authRouter);
+  app.use("/api/countries", countryReportsRouter);
   app.use("/api/countries", countriesRouter);
   app.use("/api/admin/users", adminUsersRouter);
+  app.use("/api/admin/countries", adminReportsRouter);
   app.use("/api/admin/countries", adminCountriesRouter);
 
   app.use("/api", (_req, res) => {

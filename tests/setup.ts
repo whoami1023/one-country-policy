@@ -8,7 +8,7 @@ process.env["APP_ORIGIN"] = "http://localhost:5173";
 
 beforeEach(async () => {
   const { pool } = await import("../src/db/client.js");
-  await pool.query("truncate table sessions, users, countries cascade");
+  await pool.query("truncate table sessions, users, countries, reports cascade");
 });
 
 afterAll(async () => {

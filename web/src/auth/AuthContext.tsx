@@ -9,7 +9,6 @@ import {
 } from "react";
 
 import { ApiError, authApi, type AuthUser } from "../lib/api.js";
-
 type AuthContextValue = {
   user: AuthUser | null;
   loading: boolean;
