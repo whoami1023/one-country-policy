@@ -12,6 +12,10 @@ function messageOf(error: unknown): string {
   return error instanceof ApiError ? error.message : "网络异常，请稍后再试";
 }
 
+/** Auto-fill keeps ~6 cards per row on desktop and adapts to zoom/width. */
+const GRID_CLASS =
+  "grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-4";
+
 export function CountriesPage() {
   const [countries, setCountries] = useState<Country[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -36,8 +40,8 @@ export function CountriesPage() {
   }, [reloadToken]);
 
   return (
-    <Shell>
-      <header className="mb-8 border-b border-stone-200 pb-6">
+    <Shell wide>
+      <header className="mb-6 border-b border-stone-200 pb-5">
         <p className="text-[10px] tracking-[0.32em] text-stone-400">
           COUNTRIES / 国家
         </p>
@@ -66,15 +70,15 @@ export function CountriesPage() {
       ) : null}
 
       {!error && countries === null ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={GRID_CLASS}>
           {Array.from({ length: 6 }, (_, index) => (
             <div
               key={index}
-              className="overflow-hidden rounded-lg border border-stone-200 bg-white"
+              className="overflow-hidden rounded-md border border-stone-200 bg-white"
             >
               <div className="aspect-[3/2] animate-pulse bg-stone-100" />
-              <div className="px-4 py-4">
-                <div className="h-4 w-24 animate-pulse rounded bg-stone-100" />
+              <div className="px-3 py-3">
+                <div className="h-3.5 w-20 animate-pulse rounded bg-stone-100" />
               </div>
             </div>
           ))}
@@ -90,7 +94,7 @@ export function CountriesPage() {
       ) : null}
 
       {countries && countries.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={GRID_CLASS}>
           {countries.map((country) => (
             <CountryCard key={country.id} country={country} />
           ))}

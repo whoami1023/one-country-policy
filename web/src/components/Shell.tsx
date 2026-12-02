@@ -11,9 +11,16 @@ function navClass({ isActive }: { isActive: boolean }): string {
   }`;
 }
 
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({
+  children,
+  wide = false,
+}: {
+  children: ReactNode;
+  wide?: boolean;
+}) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const widthClass = wide ? "max-w-6xl" : "max-w-5xl";
 
   async function handleLogout() {
     await logout();
@@ -23,7 +30,9 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-paper">
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-6">
+        <div
+          className={`mx-auto flex h-14 items-center justify-between gap-4 px-6 ${widthClass}`}
+        >
           <Link to="/app" className="flex items-baseline gap-3">
             <span className="font-serif text-lg tracking-tight text-ink">深度报道</span>
             <span className="hidden text-[11px] tracking-[0.3em] text-stone-400 sm:inline">
@@ -64,7 +73,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-8">{children}</main>
+      <main className={`mx-auto px-6 py-8 ${widthClass}`}>{children}</main>
     </div>
   );
 }
