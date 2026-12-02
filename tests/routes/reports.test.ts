@@ -63,7 +63,13 @@ function payload(issueLabel = "2026-w49") {  return {
         title: "风暴眼",
         hint: "本周头条",
         items: [
-          { title: "头条一", body: "内容一", tag: { label: "涉华", tone: "new" } },
+          {
+            title: "头条一",
+            body: "内容一",
+            tag: { label: "涉华", tone: "new" },
+            date: "2026-11-24",
+            url: "https://example.com/a",
+          },
         ],
       },
       {
@@ -245,6 +251,29 @@ describe("report API", () => {
       .set("Origin", ORIGIN)
       .send({ ...payload(), issueLabel: "第49期" });
     expect(badLabel.status).toBe(400);
+
+    const missingUrl = payload() as unknown as {
+      sections: Array<{ items: Array<Record<string, unknown>> }>;
+    };
+    const firstHot = missingUrl.sections[0]?.items[0];
+    if (firstHot) delete firstHot["url"];
+
+    const badSource = await adminAgent
+      .post("/api/admin/countries/tz/reports")
+      .set("Origin", ORIGIN)
+      .send(missingUrl);
+    expect(badSource.status).toBe(400);
+
+    const badUrl = payload() as unknown as {
+      sections: Array<{ items: Array<Record<string, unknown>> }>;
+    };
+    const firstBad = badUrl.sections[0]?.items[0];
+    if (firstBad) firstBad["url"] = "not-a-url";
+    const invalidUrl = await adminAgent
+      .post("/api/admin/countries/tz/reports")
+      .set("Origin", ORIGIN)
+      .send(badUrl);
+    expect(invalidUrl.status).toBe(400);
   });
 
   it("deletes an issue", async () => {

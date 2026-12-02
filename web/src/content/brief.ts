@@ -2,7 +2,13 @@ export type TagTone = "new" | "talk" | "gap" | "out" | "none";
 
 export type BriefTag = { label: string; tone: TagTone };
 
-export type HotItem = { title: string; body: string; tag?: BriefTag };
+export type HotItem = {
+  title: string;
+  body: string;
+  tag?: BriefTag;
+  date: string;
+  url: string;
+};
 
 export type EventCategory = "project" | "policy" | "external" | "china" | "out";
 
@@ -107,6 +113,8 @@ export function buildReportTemplate(country: {
             title: "本周最具冲击力的头条",
             body: "展开事件本身、信源层级与后续影响。",
             tag: { label: "涉华", tone: "new" },
+            date: "2026-11-24",
+            url: "https://example.com/article",
           },
         ],
       },
