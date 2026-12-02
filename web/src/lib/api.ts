@@ -1,0 +1,102 @@
+export type Role = "admin" | "user";
+
+export type AuthUser = {
+  id: string;
+  email: string;
+  displayName: string;
+  role: Role;
+};
+
+export type AdminUser = {
+  id: string;
+  email: string;
+  displayName: string;
+  status: "active" | "disabled";
+  createdAt: string;
+  lastLoginAt: string | null;
+};
+
+export type UserList = {
+  users: AdminUser[];
+  total: number;
+  page: number;
+  pageSize: number;
+};
+
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(path, {
+    ...init,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers ?? {}),
+    },
+  });
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  const payload = (await response.json().catch(() => null)) as
+    | { error?: string }
+    | null;
+
+  if (!response.ok) {
+    throw new ApiError(payload?.error ?? "请求失败，请稍后再试", response.status);
+  }
+
+  return payload as T;
+}
+
+export const authApi = {
+  register: (input: { email: string; password: string; displayName: string }) =>
+    api<{ user: AuthUser }>("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+
+  login: (input: { email: string; password: string }) =>
+    api<{ user: AuthUser }>("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+
+  logout: () => api<void>("/api/auth/logout", { method: "POST" }),
+
+  me: () => api<{ user: AuthUser }>("/api/auth/me"),
+};
+
+export const adminApi = {
+  listUsers: (params: { q?: string; page?: number } = {}) => {
+    const search = new URLSearchParams();
+    if (params.q) search.set("q", params.q);
+    if (params.page) search.set("page", String(params.page));
+    const query = search.toString();
+    return api<UserList>(`/api/admin/users${query ? `?${query}` : ""}`);
+  },
+
+  updateStatus: (id: string, status: "active" | "disabled") =>
+    api<{ user: AdminUser }>(`/api/admin/users/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    }),
+
+  resetPassword: (id: string, password: string) =>
+    api<{ ok: true }>(`/api/admin/users/${id}/reset-password`, {
+      method: "POST",
+      body: JSON.stringify({ password }),
+    }),
+
+  deleteUser: (id: string) =>
+    api<void>(`/api/admin/users/${id}`, { method: "DELETE" }),
+};

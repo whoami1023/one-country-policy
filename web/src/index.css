@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif:
+    "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia,
+    "Times New Roman", serif;
+  --font-sans:
+    system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI",
+    sans-serif;
+  --color-ink: #0d1a17;
+  --color-ink-soft: #1b2f2a;
+  --color-paper: #f7f4ee;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-stone-900 antialiased;
+  }
+
+  ::selection {
+    background-color: #0d1a17;
+    color: #f7f4ee;
+  }
+}
