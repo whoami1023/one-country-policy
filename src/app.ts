@@ -1,6 +1,7 @@
 import express from "express";
 
 import { requireSameOrigin } from "./auth/middleware.js";
+import { adminUsersRouter } from "./routes/admin-users.js";
 import { authRouter } from "./routes/auth.js";
 
 export function createApp(): express.Express {
@@ -15,6 +16,7 @@ export function createApp(): express.Express {
   });
 
   app.use("/api/auth", authRouter);
+  app.use("/api/admin/users", adminUsersRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ error: "接口不存在" });
