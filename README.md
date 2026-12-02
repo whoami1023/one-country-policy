@@ -1,5 +1,7 @@
 # one-country-policy
 
+[![CI](https://github.com/whoami1023/one-country-policy/actions/workflows/ci.yml/badge.svg)](https://github.com/whoami1023/one-country-policy/actions/workflows/ci.yml)
+
 「深度报道 · 一国一策」的编辑后台：账号注册登录、管理员对普通用户的管理。
 
 ## Requirements
