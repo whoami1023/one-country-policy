@@ -15,6 +15,7 @@ npm install
 Copy-Item .env.example .env      # macOS/Linux: cp .env.example .env
 npm run db:up                    # 启动 PostgreSQL 17，等健康检查通过
 npm run db:migrate               # 应用 drizzle/ 下的迁移
+npm run seed:countries           # 写入初始的 7 个国家
 npm run seed:admin               # 按 .env 中的 ADMIN_* 创建管理员
 ```
 
@@ -29,7 +30,7 @@ npm run dev
 - 前端 http://localhost:5173（Vite，`/api` 代理到 3000）
 - 后端 http://localhost:3000
 
-登录页：`/login`。登录后普通用户进入 `/app`（主页占位），管理员进入 `/admin/users`。
+登录页：`/login`。登录后普通用户进入 `/app`（国家列表），管理员进入 `/admin/users`。管理员还可以在 `/admin/countries` 新增国家。
 
 ## Production
 
@@ -62,6 +63,7 @@ $env:NODE_ENV="production"; npm start   # macOS/Linux: NODE_ENV=production npm s
 | `npm run db:studio`    | 打开 Drizzle Studio                          |
 | `npm run db:check`     | 连通性自检                                   |
 | `npm run seed:admin`   | 创建或升级管理员账号                         |
+| `npm run seed:countries` | 写入初始国家（幂等）                       |
 
 ## Environment
 
@@ -89,8 +91,8 @@ $env:NODE_ENV="production"; npm start   # macOS/Linux: NODE_ENV=production npm s
 ```
 src/            服务端（Express + Drizzle）
 src/auth/       密码、Session、限流、中间件
-src/routes/     认证与管理员接口
-src/db/         schema、连接、迁移脚本、管理员种子
+src/routes/     认证、国家与管理员接口
+src/db/         schema、连接、迁移脚本、种子数据
 web/            前端（Vite + React + Tailwind）
 drizzle/        SQL 迁移
 tests/          Vitest 测试

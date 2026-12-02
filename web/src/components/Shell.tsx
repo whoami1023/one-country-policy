@@ -1,7 +1,15 @@
 import type { ReactNode } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 
 import { useAuth } from "../auth/AuthContext.js";
+
+function navClass({ isActive }: { isActive: boolean }): string {
+  return `text-sm transition ${
+    isActive
+      ? "text-ink underline decoration-ink/40 underline-offset-8"
+      : "text-stone-500 hover:text-ink"
+  }`;
+}
 
 export function Shell({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth();
@@ -15,7 +23,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-paper">
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-6">
           <Link to="/app" className="flex items-baseline gap-3">
             <span className="font-serif text-lg tracking-tight text-ink">深度报道</span>
             <span className="hidden text-[11px] tracking-[0.3em] text-stone-400 sm:inline">
@@ -23,22 +31,35 @@ export function Shell({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          <div className="flex items-center gap-4">
-            <span className="hidden text-sm text-stone-500 sm:inline">
-              {user?.displayName}
-            </span>
+          <div className="flex items-center gap-4 sm:gap-6">
             {user?.role === "admin" ? (
-              <span className="rounded-sm bg-ink px-2 py-0.5 text-[10px] tracking-widest text-white">
-                管理员
-              </span>
+              <nav className="flex items-center gap-4 sm:gap-5">
+                <NavLink to="/admin/users" className={navClass}>
+                  用户管理
+                </NavLink>
+                <NavLink to="/admin/countries" className={navClass}>
+                  国家管理
+                </NavLink>
+              </nav>
             ) : null}
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="text-sm text-stone-500 underline-offset-4 transition hover:text-ink hover:underline"
-            >
-              退出
-            </button>
+
+            <div className="flex items-center gap-3 sm:gap-4">
+              <span className="hidden text-sm text-stone-500 sm:inline">
+                {user?.displayName}
+              </span>
+              {user?.role === "admin" ? (
+                <span className="rounded-sm bg-ink px-2 py-0.5 text-[10px] tracking-widest text-white">
+                  管理员
+                </span>
+              ) : null}
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="text-sm text-stone-500 underline-offset-4 transition hover:text-ink hover:underline"
+              >
+                退出
+              </button>
+            </div>
           </div>
         </div>
       </header>

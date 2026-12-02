@@ -2,8 +2,9 @@ import { Navigate, Route, Routes } from "react-router";
 
 import { useAuth } from "./auth/AuthContext.js";
 import { RequireAuth } from "./components/RequireAuth.js";
+import { AdminCountriesPage } from "./pages/AdminCountriesPage.js";
 import { AdminUsersPage } from "./pages/AdminUsersPage.js";
-import { HomePage } from "./pages/HomePage.js";
+import { CountriesPage } from "./pages/CountriesPage.js";
 import { LoginPage } from "./pages/LoginPage.js";
 
 function RootRedirect() {
@@ -23,7 +24,7 @@ export default function App() {
         path="/app"
         element={
           <RequireAuth>
-            <HomePage />
+            <CountriesPage />
           </RequireAuth>
         }
       />
@@ -32,6 +33,14 @@ export default function App() {
         element={
           <RequireAuth role="admin">
             <AdminUsersPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/admin/countries"
+        element={
+          <RequireAuth role="admin">
+            <AdminCountriesPage />
           </RequireAuth>
         }
       />

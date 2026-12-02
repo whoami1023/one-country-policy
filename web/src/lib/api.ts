@@ -23,6 +23,13 @@ export type UserList = {
   pageSize: number;
 };
 
+export type Country = {
+  id: string;
+  code: string;
+  name: string;
+  sortOrder: number;
+};
+
 export class ApiError extends Error {
   readonly status: number;
 
@@ -76,6 +83,10 @@ export const authApi = {
   me: () => api<{ user: AuthUser }>("/api/auth/me"),
 };
 
+export const countriesApi = {
+  list: () => api<{ countries: Country[] }>("/api/countries"),
+};
+
 export const adminApi = {
   listUsers: (params: { q?: string; page?: number } = {}) => {
     const search = new URLSearchParams();
@@ -99,4 +110,10 @@ export const adminApi = {
 
   deleteUser: (id: string) =>
     api<void>(`/api/admin/users/${id}`, { method: "DELETE" }),
+
+  addCountry: (input: { code: string; name: string }) =>
+    api<{ country: Country }>("/api/admin/countries", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
 };
