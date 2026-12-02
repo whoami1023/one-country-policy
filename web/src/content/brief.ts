@@ -2,13 +2,6 @@ export type TagTone = "new" | "talk" | "gap" | "out" | "none";
 
 export type BriefTag = { label: string; tone: TagTone };
 
-export type StatItem = {
-  value: string;
-  unit?: string;
-  label: string;
-  tone?: "default" | "warn" | "zero";
-};
-
 export type HotItem = { title: string; body: string; tag?: BriefTag };
 
 export type EventCategory = "project" | "policy" | "external" | "china" | "out";
@@ -78,7 +71,6 @@ export type CountryBrief = {
   issue: string;
   dateRange: string;
   deck: string;
-  stats: StatItem[];
   sections: BriefSection[];
 };
 
@@ -114,12 +106,6 @@ export function buildPlaceholderBrief(country: {
     issue: "2026-W49",
     dateRange: "期次待接入",
     deck: "本页为国家简报框架：结构、版式与交互已就绪，具体内容将按周期接入。",
-    stats: [
-      { value: "—", label: "本周事件" },
-      { value: "—", label: "涉华事件", tone: "warn" },
-      { value: "—", label: "在途项目" },
-      { value: "—", label: "风险提示", tone: "zero" },
-    ],
     sections: [
       {
         kind: "hot",

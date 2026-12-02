@@ -178,35 +178,7 @@ export function CountryBriefPage() {
       </header>
 
       <div className="mx-auto max-w-6xl px-6 pt-7 pb-24">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {brief.stats.map((stat) => {
-            const tone =
-              stat.tone === "warn"
-                ? "border-t-amber-600"
-                : stat.tone === "zero"
-                  ? "border-t-slate-500"
-                  : "border-t-emerald-700";
-
-            return (
-              <div
-                key={stat.label}
-                className={`rounded-md border border-stone-200 border-t-[3px] bg-white px-4 py-3 ${tone}`}
-              >
-                <p className="font-serif text-2xl leading-tight text-ink">
-                  {stat.value}
-                  {stat.unit ? (
-                    <small className="ml-1 text-sm font-normal text-stone-500">
-                      {stat.unit}
-                    </small>
-                  ) : null}
-                </p>
-                <p className="mt-1 text-xs text-stone-500">{stat.label}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-[206px_minmax(0,1fr)]">
+        <div className="grid gap-8 lg:grid-cols-[206px_minmax(0,1fr)]">
           <nav
             aria-label="页面目录"
             className="sticky top-20 hidden self-start border-l-2 border-stone-300 lg:block"
