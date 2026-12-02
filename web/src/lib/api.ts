@@ -31,6 +31,8 @@ export type Country = {
   sortOrder: number;
 };
 
+export type ReportStatus = "draft" | "published";
+
 export type ReportSummary = {
   id: string;
   label: string;
@@ -39,8 +41,11 @@ export type ReportSummary = {
   summary: string;
   tags: BriefTag[];
   points: number;
-  publishedAt: string;
+  status: ReportStatus;
+  publishedAt: string | null;
 };
+
+export type AdminReportSummary = ReportSummary & { updatedAt: string };
 
 export type ReportDetail = {
   id: string;
@@ -51,8 +56,9 @@ export type ReportDetail = {
   deck: string;
   tags: BriefTag[];
   points: number;
+  status: ReportStatus;
   sections: BriefSection[];
-  publishedAt: string;
+  publishedAt: string | null;
 };
 
 export class ApiError extends Error {
@@ -156,9 +162,20 @@ export const adminApi = {
     }),
 
   saveReport: (code: string, document: unknown) =>
-    api<{ report: { id: string; issueLabel: string; headline: string } }>(
+    api<{ report: { id: string; issueLabel: string; headline: string; status: ReportStatus } }>(
       `/api/admin/countries/${encodeURIComponent(code)}/reports`,
       { method: "POST", body: JSON.stringify(document) },
+    ),
+
+  listReports: (code: string) =>
+    api<{ reports: AdminReportSummary[] }>(
+      `/api/admin/countries/${encodeURIComponent(code)}/reports`,
+    ),
+
+  setReportStatus: (code: string, issue: string, status: ReportStatus) =>
+    api<{ report: { id: string; issueLabel: string; status: ReportStatus } }>(
+      `/api/admin/countries/${encodeURIComponent(code)}/reports/${encodeURIComponent(issue)}`,
+      { method: "PATCH", body: JSON.stringify({ status }) },
     ),
 
   deleteReport: (code: string, issue: string) =>

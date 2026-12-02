@@ -1,5 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
-import { Router } from "express";
+import { and, desc, eq } from "drizzle-orm";import { Router } from "express";
 
 import { requireAdmin, requireAuth } from "../auth/middleware.js";
 import { db } from "../db/client.js";
@@ -50,10 +49,13 @@ countryReportsRouter.get("/:code/reports", requireAuth, async (req, res) => {
       summary: reports.summary,
       tags: reports.tags,
       points: reports.points,
+      status: reports.status,
       publishedAt: reports.publishedAt,
     })
     .from(reports)
-    .where(eq(reports.countryId, country.id))
+    .where(
+      and(eq(reports.countryId, country.id), eq(reports.status, "published")),
+    )
     .orderBy(desc(reports.publishedAt), desc(reports.issueLabel));
 
   res.json({ reports: rows });
@@ -74,6 +76,7 @@ countryReportsRouter.get("/:code/reports/:issue", requireAuth, async (req, res) 
       and(
         eq(reports.countryId, country.id),
         eq(reports.issueLabel, normalizeIssue(req.params["issue"])),
+        eq(reports.status, "published"),
       ),
     )
     .limit(1);
@@ -93,6 +96,7 @@ countryReportsRouter.get("/:code/reports/:issue", requireAuth, async (req, res) 
       deck: row.deck,
       tags: row.tags,
       points: row.points,
+      status: row.status,
       sections: row.sections,
       publishedAt: row.publishedAt,
     },
@@ -102,6 +106,34 @@ countryReportsRouter.get("/:code/reports/:issue", requireAuth, async (req, res) 
 export const adminReportsRouter: Router = Router();
 
 adminReportsRouter.use(requireAuth, requireAdmin);
+
+adminReportsRouter.get("/:code/reports", async (req, res) => {
+  const country = await findCountry(readParam(req.params["code"]));
+
+  if (!country) {
+    res.status(404).json({ error: "国家不存在" });
+    return;
+  }
+
+  const rows = await db
+    .select({
+      id: reports.id,
+      label: reports.issueLabel,
+      dateRange: reports.dateRange,
+      headline: reports.headline,
+      summary: reports.summary,
+      tags: reports.tags,
+      points: reports.points,
+      status: reports.status,
+      publishedAt: reports.publishedAt,
+      updatedAt: reports.updatedAt,
+    })
+    .from(reports)
+    .where(eq(reports.countryId, country.id))
+    .orderBy(desc(reports.updatedAt));
+
+  res.json({ reports: rows });
+});
 
 adminReportsRouter.post("/:code/reports", async (req, res) => {
   const country = await findCountry(readParam(req.params["code"]));
@@ -159,6 +191,7 @@ adminReportsRouter.post("/:code/reports", async (req, res) => {
       id: reports.id,
       issueLabel: reports.issueLabel,
       headline: reports.headline,
+      status: reports.status,
     });
 
   if (!saved) {
@@ -167,6 +200,49 @@ adminReportsRouter.post("/:code/reports", async (req, res) => {
   }
 
   res.status(201).json({ report: saved });
+});
+
+adminReportsRouter.patch("/:code/reports/:issue", async (req, res) => {
+  const country = await findCountry(readParam(req.params["code"]));
+
+  if (!country) {
+    res.status(404).json({ error: "国家不存在" });
+    return;
+  }
+
+  const status = (req.body as { status?: unknown } | undefined)?.status;
+
+  if (status !== "draft" && status !== "published") {
+    res.status(400).json({ error: "状态只能是 draft 或 published" });
+    return;
+  }
+
+  const [updated] = await db
+    .update(reports)
+    .set({
+      status,
+      publishedAt: status === "published" ? new Date() : null,
+      updatedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(reports.countryId, country.id),
+        eq(reports.issueLabel, normalizeIssue(req.params["issue"])),
+      ),
+    )
+    .returning({
+      id: reports.id,
+      issueLabel: reports.issueLabel,
+      status: reports.status,
+      publishedAt: reports.publishedAt,
+    });
+
+  if (!updated) {
+    res.status(404).json({ error: "期次不存在" });
+    return;
+  }
+
+  res.json({ report: updated });
 });
 
 adminReportsRouter.delete("/:code/reports/:issue", async (req, res) => {

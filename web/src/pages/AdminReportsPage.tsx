@@ -7,9 +7,9 @@ import {
   ApiError,
   adminApi,
   countriesApi,
-  reportsApi,
+  type AdminReportSummary,
   type Country,
-  type ReportSummary,
+  type ReportStatus,
 } from "../lib/api.js";
 
 function messageOf(error: unknown): string {
@@ -21,10 +21,24 @@ const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeStyle: "short",
 });
 
+function StatusBadge({ status }: { status: ReportStatus }) {
+  return (
+    <span
+      className={`rounded-full border px-2 py-0.5 text-[11px] whitespace-nowrap ${
+        status === "published"
+          ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+          : "border-amber-300 bg-amber-50 text-amber-800"
+      }`}
+    >
+      {status === "published" ? "已发布" : "草稿"}
+    </span>
+  );
+}
+
 export function AdminReportsPage() {
   const [countries, setCountries] = useState<Country[]>([]);
   const [selectedCode, setSelectedCode] = useState("");
-  const [reports, setReports] = useState<ReportSummary[] | null>(null);
+  const [reports, setReports] = useState<AdminReportSummary[] | null>(null);
   const [text, setText] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -62,8 +76,8 @@ export function AdminReportsPage() {
     let cancelled = false;
     setReports(null);
 
-    reportsApi
-      .list(selectedCode)
+    adminApi
+      .listReports(selectedCode)
       .then(({ reports: rows }) => {
         if (!cancelled) setReports(rows);
       })
@@ -83,7 +97,7 @@ export function AdminReportsPage() {
     setNotice(null);
   }
 
-  async function handleSave() {
+  async function handleSave(status: ReportStatus) {
     if (!selectedCode) return;
     setError(null);
     setNotice(null);
@@ -99,7 +113,12 @@ export function AdminReportsPage() {
     setSaving(true);
     try {
       const { report } = await adminApi.saveReport(selectedCode, document);
-      setNotice(`已保存 ${report.issueLabel}：${report.headline}`);
+      await adminApi.setReportStatus(selectedCode, report.issueLabel, status);
+      setNotice(
+        status === "published"
+          ? `已保存并发布 ${report.issueLabel}`
+          : `已保存为草稿 ${report.issueLabel}（普通用户不可见）`,
+      );
       setReloadToken((value) => value + 1);
     } catch (caught) {
       setError(messageOf(caught));
@@ -108,7 +127,26 @@ export function AdminReportsPage() {
     }
   }
 
-  async function handleDelete(report: ReportSummary) {
+  async function toggleStatus(report: AdminReportSummary) {
+    if (!selectedCode) return;
+    const next: ReportStatus = report.status === "published" ? "draft" : "published";
+    setError(null);
+    setNotice(null);
+
+    try {
+      await adminApi.setReportStatus(selectedCode, report.label, next);
+      setNotice(
+        next === "published"
+          ? `已发布 ${report.label}`
+          : `已转为草稿 ${report.label}`,
+      );
+      setReloadToken((value) => value + 1);
+    } catch (caught) {
+      setError(messageOf(caught));
+    }
+  }
+
+  async function handleDelete(report: AdminReportSummary) {
     if (!selectedCode) return;
     const confirmed = window.confirm(`确定删除 ${report.label}？该操作不可撤销。`);
     if (!confirmed) return;
@@ -129,12 +167,13 @@ export function AdminReportsPage() {
       <header className="mb-6">
         <h1 className="font-serif text-2xl text-ink">周报录入</h1>
         <p className="mt-1 text-sm text-stone-500">
-          粘贴一份符合格式的 JSON 并保存。同一国家、同一期次再次保存会覆盖原内容。
+          粘贴一份符合格式的 JSON。可先存草稿；确认后发布，普通用户才能看到。
+          同一国家、同一期次再次保存会覆盖原内容。
         </p>
       </header>
 
       <div className="mb-8 rounded-lg border border-stone-200 bg-white p-5">
-        <div className="flex flex-wrap items-end gap-4">
+        <div className="flex flex-wrap items-end gap-3">
           <div className="space-y-1.5">
             <label htmlFor="country" className="text-xs tracking-wide text-stone-500">
               国家
@@ -164,11 +203,20 @@ export function AdminReportsPage() {
 
           <button
             type="button"
-            onClick={() => void handleSave()}
+            onClick={() => void handleSave("draft")}
+            disabled={saving || !selectedCode || text.trim().length === 0}
+            className="h-10 rounded-md border border-stone-400 px-5 text-sm text-stone-700 transition hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {saving ? "保存中…" : "保存草稿"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleSave("published")}
             disabled={saving || !selectedCode || text.trim().length === 0}
             className="h-10 rounded-md bg-ink px-6 text-sm text-white transition hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {saving ? "保存中…" : "保存并发布"}
+            {saving ? "发布中…" : "保存并发布"}
           </button>
         </div>
 
@@ -211,18 +259,28 @@ export function AdminReportsPage() {
                 <span className="w-24 font-serif text-sm text-ink">
                   {report.label}
                 </span>
+                <StatusBadge status={report.status} />
                 <span className="min-w-0 flex-1 truncate text-sm text-stone-700">
                   {report.headline}
                 </span>
                 <span className="text-xs text-stone-400">
-                  {dateFormatter.format(new Date(report.publishedAt))}
+                  更新于 {dateFormatter.format(new Date(report.updatedAt))}
                 </span>
-                <Link
-                  to={`/countries/${selectedCode.toLowerCase()}/${report.label.toLowerCase()}`}
+                <button
+                  type="button"
+                  onClick={() => void toggleStatus(report)}
                   className="text-xs text-stone-500 underline-offset-4 hover:text-ink hover:underline"
                 >
-                  查看
-                </Link>
+                  {report.status === "published" ? "转为草稿" : "发布"}
+                </button>
+                {report.status === "published" ? (
+                  <Link
+                    to={`/countries/${selectedCode.toLowerCase()}/${report.label.toLowerCase()}`}
+                    className="text-xs text-stone-500 underline-offset-4 hover:text-ink hover:underline"
+                  >
+                    查看
+                  </Link>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => void handleDelete(report)}

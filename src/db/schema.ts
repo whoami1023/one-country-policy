@@ -81,7 +81,11 @@ export const reports = pgTable(
     tags: jsonb("tags").$type<StoredTag[]>().notNull().default([]),
     sections: jsonb("sections").$type<StoredSection[]>().notNull(),
     points: integer("points").notNull().default(0),
-    publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
+    status: text("status")
+      .$type<"draft" | "published">()
+      .notNull()
+      .default("draft"),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

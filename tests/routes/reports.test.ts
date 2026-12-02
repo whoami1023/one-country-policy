@@ -49,8 +49,7 @@ async function makeCountry(code = "TZ", name = "坦桑尼亚") {
   return row;
 }
 
-function payload(issueLabel = "2026-w49") {
-  return {
+function payload(issueLabel = "2026-w49") {  return {
     issueLabel,
     dateRange: "11-23 — 11-30",
     headline: "测试焦点",
@@ -105,7 +104,7 @@ describe("report API", () => {
     expect(res.status).toBe(401);
   });
 
-  it("stores a pasted report and lists it for users", async () => {
+  it("stores a pasted report as a draft and lists it after publishing", async () => {
     await makeCountry();
     const admin = await makeUser("admin");
     const adminAgent = await loginAs(admin.email);
@@ -117,9 +116,19 @@ describe("report API", () => {
 
     expect(created.status).toBe(201);
     expect(created.body.report.issueLabel).toBe("2026-W49");
+    expect(created.body.report.status).toBe("draft");
 
     const user = await makeUser("user");
     const userAgent = await loginAs(user.email);
+    const draftList = await userAgent.get("/api/countries/tz/reports");
+    expect(draftList.body.reports).toHaveLength(0);
+
+    const published = await adminAgent
+      .patch("/api/admin/countries/tz/reports/2026-w49")
+      .set("Origin", ORIGIN)
+      .send({ status: "published" });
+    expect(published.status).toBe(200);
+
     const list = await userAgent.get("/api/countries/tz/reports");
 
     expect(list.status).toBe(200);
@@ -127,6 +136,39 @@ describe("report API", () => {
     expect(list.body.reports[0].label).toBe("2026-W49");
     expect(list.body.reports[0].points).toBe(4);
     expect(list.body.reports[0].headline).toBe("测试焦点");
+  });
+
+  it("shows drafts to admins only", async () => {
+    await makeCountry();
+    const admin = await makeUser("admin");
+    const agent = await loginAs(admin.email);
+    await agent
+      .post("/api/admin/countries/tz/reports")
+      .set("Origin", ORIGIN)
+      .send(payload());
+
+    const adminList = await agent.get("/api/admin/countries/tz/reports");
+    expect(adminList.body.reports).toHaveLength(1);
+    expect(adminList.body.reports[0].status).toBe("draft");
+
+    const detail = await agent.get("/api/countries/tz/reports/2026-w49");
+    expect(detail.status).toBe(404);
+
+    await agent
+      .patch("/api/admin/countries/tz/reports/2026-w49")
+      .set("Origin", ORIGIN)
+      .send({ status: "published" });
+
+    const visible = await agent.get("/api/countries/tz/reports/2026-w49");
+    expect(visible.status).toBe(200);
+
+    await agent
+      .patch("/api/admin/countries/tz/reports/2026-w49")
+      .set("Origin", ORIGIN)
+      .send({ status: "draft" });
+
+    const hidden = await agent.get("/api/countries/tz/reports/2026-w49");
+    expect(hidden.status).toBe(404);
   });
 
   it("returns the full report with section anchors", async () => {
@@ -137,6 +179,10 @@ describe("report API", () => {
       .post("/api/admin/countries/tz/reports")
       .set("Origin", ORIGIN)
       .send(payload());
+    await agent
+      .patch("/api/admin/countries/tz/reports/2026-w49")
+      .set("Origin", ORIGIN)
+      .send({ status: "published" });
 
     const res = await agent.get("/api/countries/tz/reports/2026-w49");
 
@@ -157,6 +203,10 @@ describe("report API", () => {
       .post("/api/admin/countries/tz/reports")
       .set("Origin", ORIGIN)
       .send(payload());
+    await agent
+      .patch("/api/admin/countries/tz/reports/2026-w49")
+      .set("Origin", ORIGIN)
+      .send({ status: "published" });
 
     const updated = await agent
       .post("/api/admin/countries/tz/reports")

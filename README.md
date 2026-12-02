@@ -36,7 +36,7 @@ npm run dev
 
 ### 周报录入
 
-管理员在 `/admin/reports` 选择国家 → 点「填入模板」→ 修改 JSON → 「保存并发布」。同一国家、同一 `issueLabel` 再次保存会覆盖原内容；「删除」可移除期次。
+管理员在 `/admin/reports` 选择国家 → 点「填入模板」→ 修改 JSON → 「保存草稿」或「保存并发布」。草稿只有管理员可见；发布后普通用户才能在期次列表和简报页看到。已录入的期次可以「发布 / 转为草稿 / 删除」，同一国家、同一 `issueLabel` 再次保存会覆盖原内容。
 
 顶层字段：`issueLabel`（如 `2026-W49`）、`dateRange`、`headline`、`summary`、`deck`、`tags`、`sections`。`sections` 支持四种类型：`hot` / `topic` / `judgments` / `points`，服务端用 zod 校验，格式错误会返回具体字段路径。
 
