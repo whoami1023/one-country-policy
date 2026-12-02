@@ -1,7 +1,12 @@
+import { Navigate, Route, Routes } from "react-router";
+
+import { LoginPage } from "./pages/LoginPage.js";
+
 export default function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper">
-      <p className="font-serif text-2xl text-ink">深度报道 · 一国一策</p>
-    </main>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
   );
 }
