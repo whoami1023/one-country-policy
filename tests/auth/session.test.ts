@@ -160,4 +160,17 @@ describe("sessions", () => {
     expect(missing.status).toBe(403);
     expect(good.status).toBe(200);
   });
+
+  it("accepts an Origin that matches the request host", async () => {
+    const app = buildApp();
+    const user = await makeUser();
+
+    const res = await request(app)
+      .post("/login")
+      .set("Host", "app.example.com")
+      .set("Origin", "https://app.example.com")
+      .send({ userId: user.id });
+
+    expect(res.status).toBe(200);
+  });
 });

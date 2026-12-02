@@ -32,7 +32,11 @@ export function requireAdmin(
   next();
 }
 
-/** Blocks state-changing requests whose Origin is not our own frontend. */
+/**
+ * Blocks state-changing requests whose Origin is neither our configured
+ * frontend nor the host that served this request (production serves the SPA
+ * and the API from the same origin).
+ */
 export function requireSameOrigin(
   req: Request,
   res: Response,
@@ -43,10 +47,23 @@ export function requireSameOrigin(
     return;
   }
 
-  if (req.headers.origin !== env.appOrigin) {
+  if (!isAllowedOrigin(req)) {
     res.status(403).json({ error: "请求来源不合法" });
     return;
   }
 
   next();
+}
+
+function isAllowedOrigin(req: Request): boolean {
+  const origin = req.headers.origin;
+  if (!origin) return false;
+
+  if (origin === env.appOrigin) return true;
+
+  try {
+    return new URL(origin).host === req.headers.host;
+  } catch {
+    return false;
+  }
 }

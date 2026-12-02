@@ -40,6 +40,8 @@ $env:NODE_ENV="production"; npm start   # macOS/Linux: NODE_ENV=production npm s
 
 生产模式下 Express 直接托管 `dist/web`，非 `/api` 的 GET 请求回退到 `index.html`。部署前务必修改 `ADMIN_PASSWORD`，并使用 HTTPS（此时 Cookie 带 `Secure`）。
 
+`APP_ORIGIN` 用于 CSRF 校验：同源请求（`Origin` 的 host 与请求的 `Host` 一致）会自动放行，因此直接用 `https://your-domain` 打开页面即可登录；若前后端分域部署，把 `APP_ORIGIN` 设为前端地址。
+
 ## Scripts
 
 | Command                | Description                                  |

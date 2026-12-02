@@ -29,5 +29,5 @@ export const env = {
   port: positiveNumber("PORT", 3000),
   databaseUrl: required("DATABASE_URL"),
   sessionTtlMs: positiveNumber("SESSION_TTL_HOURS", 168) * 60 * 60 * 1000,
-  appOrigin: process.env["APP_ORIGIN"] ?? "http://localhost:5173",
+  appOrigin: (process.env["APP_ORIGIN"] ?? "http://localhost:5173").replace(/\/+$/, ""),
 } as const;

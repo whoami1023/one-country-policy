@@ -48,6 +48,21 @@ describe("POST /api/auth/register", () => {
 
     expect(res.status).toBe(400);
   });
+
+  it("returns 409 when two registrations race", async () => {
+    const payload = {
+      email: "race@example.com",
+      password: "passw0rd!",
+      displayName: "竞争",
+    };
+
+    const [first, second] = await Promise.all([
+      post("/api/auth/register").send(payload),
+      post("/api/auth/register").send(payload),
+    ]);
+
+    expect([first.status, second.status].sort()).toEqual([201, 409]);
+  });
 });
 
 describe("POST /api/auth/login", () => {
