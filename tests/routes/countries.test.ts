@@ -133,6 +133,19 @@ describe("POST /api/admin/countries", () => {
     expect(res.status).toBe(400);
   });
 
+  it("rejects a two-letter code that is not an ISO country", async () => {
+    const admin = await makeUser("admin");
+    const agent = await loginAs(admin.email);
+
+    const res = await agent
+      .post("/api/admin/countries")
+      .set("Origin", ORIGIN)
+      .send({ code: "ZZ", name: "不存在的国家" });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("未知的国家代码");
+  });
+
   it("rejects a name longer than 40 characters", async () => {
     const admin = await makeUser("admin");
     const agent = await loginAs(admin.email);

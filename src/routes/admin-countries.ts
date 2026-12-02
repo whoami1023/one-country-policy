@@ -5,6 +5,7 @@ import { requireAdmin, requireAuth } from "../auth/middleware.js";
 import { db } from "../db/client.js";
 import { isUniqueViolation } from "../db/errors.js";
 import { countries } from "../db/schema.js";
+import { isIsoCountryCode } from "../lib/country-codes.js";
 
 const CODE_PATTERN = /^[A-Z]{2}$/;
 const MAX_NAME_LENGTH = 40;
@@ -21,6 +22,10 @@ adminCountriesRouter.post("/", async (req, res) => {
 
   if (!CODE_PATTERN.test(code)) {
     res.status(400).json({ error: "国家代码需为两位字母，如 TZ" });
+    return;
+  }
+  if (!isIsoCountryCode(code)) {
+    res.status(400).json({ error: "未知的国家代码" });
     return;
   }
   if (name.length === 0 || name.length > MAX_NAME_LENGTH) {
