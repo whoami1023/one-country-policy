@@ -94,7 +94,14 @@ function payload(issueLabel = "2026-w49") {  return {
         kind: "points",
         no: "四",
         title: "项目前线",
-        items: [{ title: "项目", body: "内容" }],
+        items: [
+          {
+            title: "项目",
+            body: "内容",
+            date: "2026-11-24",
+            url: "https://example.com/p",
+          },
+        ],
       },
     ],
   };
@@ -274,6 +281,17 @@ describe("report API", () => {
       .set("Origin", ORIGIN)
       .send(badUrl);
     expect(invalidUrl.status).toBe(400);
+
+    const missingPointsUrl = payload() as unknown as {
+      sections: Array<{ items: Array<Record<string, unknown>> }>;
+    };
+    const firstPoint = missingPointsUrl.sections[3]?.items[0];
+    if (firstPoint) delete firstPoint["url"];
+    const badPoint = await adminAgent
+      .post("/api/admin/countries/tz/reports")
+      .set("Origin", ORIGIN)
+      .send(missingPointsUrl);
+    expect(badPoint.status).toBe(400);
   });
 
   it("deletes an issue", async () => {

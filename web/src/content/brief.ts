@@ -2,13 +2,16 @@ export type TagTone = "new" | "talk" | "gap" | "out" | "none";
 
 export type BriefTag = { label: string; tone: TagTone };
 
-export type HotItem = {
+export type SourceItem = {
   title: string;
   body: string;
   tag?: BriefTag;
   date: string;
   url: string;
 };
+
+export type HotItem = SourceItem;
+export type PointItem = SourceItem;
 
 export type EventCategory = "project" | "policy" | "external" | "china" | "out";
 
@@ -32,8 +35,6 @@ export type Judgment = {
   body: string;
   confidence: "高" | "中" | "低";
 };
-
-export type PointItem = { title: string; body: string; tag?: BriefTag };
 
 export type BriefSection =
   | {
@@ -162,35 +163,35 @@ export function buildReportTemplate(country: {
         no: "四",
         title: "项目前线",
         hint: "签约 · 开工 · 融资 · 停摆",
-        items: [{ title: "项目动态", body: "新签、开工、融资、延期或撤出。" }],
+        items: [{ title: "项目动态", body: "新签、开工、融资、延期或撤出。", date: "2026-11-24", url: "https://example.com/article" }],
       },
       {
         kind: "points",
         no: "五",
         title: "法规雷达",
         hint: "公报 · 税则 · 监管",
-        items: [{ title: "法规动态", body: "公报编号、主管部门、生效时间与新增义务。" }],
+        items: [{ title: "法规动态", body: "公报编号、主管部门、生效时间与新增义务。", date: "2026-11-24", url: "https://example.com/article" }],
       },
       {
         kind: "points",
         no: "六",
         title: "第三方棋手",
         hint: "美欧日 · 机制化动作",
-        items: [{ title: "外部力量动作", body: "区分机制性表态与实际资源投入。" }],
+        items: [{ title: "外部力量动作", body: "区分机制性表态与实际资源投入。", date: "2026-11-24", url: "https://example.com/article" }],
       },
       {
         kind: "points",
         no: "七",
         title: "中方落子",
         hint: "政策与博弈",
-        items: [{ title: "中方动作", body: "使馆、部委与企业的公开动作与博弈策略。" }],
+        items: [{ title: "中方动作", body: "使馆、部委与企业的公开动作与博弈策略。", date: "2026-11-24", url: "https://example.com/article" }],
       },
       {
         kind: "points",
         no: "八",
         title: "权力水位",
         hint: "任免 · 选举 · 派系",
-        items: [{ title: "人事与政治", body: "任免、调查、选举与派系变化。" }],
+        items: [{ title: "人事与政治", body: "任免、调查、选举与派系变化。", date: "2026-11-24", url: "https://example.com/article" }],
       },
     ],
   };

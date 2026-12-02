@@ -15,7 +15,6 @@ const hotItemSchema = itemSchema.extend({
   date: z.string().trim().min(1).max(40),
   url: z.string().trim().url("原文链接需为完整 URL").max(500),
 });
-
 const judgmentSchema = z.object({
   title: z.string().trim().min(1).max(200),
   body: z.string().trim().min(1).max(4000),
@@ -62,7 +61,7 @@ export const sectionSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("points"),
     ...sectionBase,
-    items: z.array(itemSchema).min(1).max(30),
+    items: z.array(hotItemSchema).min(1).max(30),
   }),
 ]);
 

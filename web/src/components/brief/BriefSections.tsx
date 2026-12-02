@@ -3,8 +3,7 @@ import { useMemo, useState } from "react";
 import type {
   BriefSection,
   EventCategory,
-  HotItem,
-  PointItem,
+  SourceItem,
 } from "../../content/brief.js";
 import { Tag } from "./Tag.js";
 
@@ -128,13 +127,7 @@ function TopicTimeline({
   );
 }
 
-function NumberedCards({
-  items,
-  showSource = false,
-}: {
-  items: Array<HotItem | PointItem>;
-  showSource?: boolean;
-}) {
+function NumberedCards({ items }: { items: SourceItem[] }) {
   return (
     <div className="grid gap-3">
       {items.map((item, index) => (
@@ -151,20 +144,18 @@ function NumberedCards({
           </h3>
           <p className="mt-1 text-sm leading-7 text-stone-600">{item.body}</p>
 
-          {showSource && "date" in item ? (
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400">
-              <span>发布于 {item.date}</span>
-              <span className="text-stone-300">·</span>
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="text-emerald-800 underline-offset-4 hover:underline"
-              >
-                原文 ↗
-              </a>
-            </div>
-          ) : null}
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400">
+            <span>发布于 {item.date}</span>
+            <span className="text-stone-300">·</span>
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-emerald-800 underline-offset-4 hover:underline"
+            >
+              原文 ↗
+            </a>
+          </div>
         </article>
       ))}
     </div>
@@ -176,9 +167,7 @@ export function BriefSectionView({ section }: { section: BriefSection }) {
     <section id={section.id} className="mb-11 scroll-mt-24">
       <SectionHead section={section} />
 
-      {section.kind === "hot" ? (
-        <NumberedCards items={section.items} showSource />
-      ) : null}
+      {section.kind === "hot" ? <NumberedCards items={section.items} /> : null}
 
       {section.kind === "topic" ? <TopicTimeline section={section} /> : null}
 
