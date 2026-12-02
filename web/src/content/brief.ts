@@ -215,8 +215,8 @@ export function buildPlaceholderBrief(country: {
         kind: "points",
         id: "s4",
         no: "四",
-        title: "项目动态",
-        hint: "签约 · 开工 · 融资 · 停滞",
+        title: "项目前线",
+        hint: "签约 · 开工 · 融资 · 停摆",
         items: [
           {
             title: "待接入：中资项目新增与变化",
@@ -234,7 +234,7 @@ export function buildPlaceholderBrief(country: {
         kind: "points",
         id: "s5",
         no: "五",
-        title: "政策法规",
+        title: "法规雷达",
         hint: "公报 · 税则 · 监管",
         items: [
           {
@@ -253,8 +253,8 @@ export function buildPlaceholderBrief(country: {
         kind: "points",
         id: "s6",
         no: "六",
-        title: "美欧日动态",
-        hint: "外部力量 · 机制化动作",
+        title: "第三方棋手",
+        hint: "美欧日 · 机制化动作",
         items: [
           {
             title: "待接入：美欧日的官方动作",
@@ -291,7 +291,7 @@ export function buildPlaceholderBrief(country: {
         kind: "points",
         id: "s8",
         no: "八",
-        title: "人事与政治",
+        title: "权力水位",
         hint: "任免 · 选举 · 派系",
         items: [
           {
