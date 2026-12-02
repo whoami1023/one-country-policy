@@ -98,18 +98,23 @@ const ENGLISH_NAMES: Record<string, string> = {
 const PLACEHOLDER = "待接入";
 const PENDING: BriefTag = { label: PLACEHOLDER, tone: "none" };
 
+export function englishNameFor(code: string): string {
+  const upper = code.toUpperCase();
+  return ENGLISH_NAMES[upper] ?? upper;
+}
+
 /** Placeholder issue archive; replace with real per-country issues later. */
-export function buildPlaceholderIssues(_country: {
+export function buildPlaceholderIssues(country: {
   code: string;
+  name: string;
 }): IssueSummary[] {
   return [
     {
       id: "2026-w49",
       label: "2026-W49",
       dateRange: "11-23 — 11-30",
-      headline: "坦赞铁路三方会谈释放信号",
-      summary:
-        "高层互动与项目机制同步推进，涉华议题集中在铁路、海关与关键矿产三条线。",
+      headline: `${country.name}本周焦点待接入`,
+      summary: "本周最受关注的事件、涉华动作与舆论变化将在这里汇总。",
       tags: [
         { label: "涉华", tone: "new" },
         { label: "项目", tone: "talk" },
@@ -121,9 +126,8 @@ export function buildPlaceholderIssues(_country: {
       id: "2026-w48",
       label: "2026-W48",
       dateRange: "11-16 — 11-23",
-      headline: "关键矿产机制落地，中资项目无新增",
-      summary:
-        "美方以机制性活动维持存在感，本周无新签或新开工的中资项目。",
+      headline: `${country.name}上周回顾待接入`,
+      summary: "上一期的头条与项目、法规进展将在这里回溯。",
       tags: [
         { label: "涉华", tone: "new" },
         { label: "外部", tone: "talk" },
@@ -134,9 +138,8 @@ export function buildPlaceholderIssues(_country: {
       id: "2026-w47",
       label: "2026-W47",
       dateRange: "11-09 — 11-16",
-      headline: "海关合作会谈，清关时间压缩提上日程",
-      summary:
-        "执行层合作出现新动作，税则与金额尚未披露，需继续跟踪公报。",
+      headline: `${country.name}更早期次待接入`,
+      summary: "更早的期次内容将在接入后按时间归档。",
       tags: [
         { label: "涉华", tone: "new" },
         { label: "法规", tone: "gap" },
@@ -159,7 +162,7 @@ export function buildPlaceholderBrief(
   return {
     code,
     name: country.name,
-    nameEn: ENGLISH_NAMES[code] ?? code,
+    nameEn: englishNameFor(code),
     kicker: "一国一策 · 国别研究",
     issue: issue?.label ?? "2026-W49",
     dateRange: issue?.dateRange ?? "期次待接入",

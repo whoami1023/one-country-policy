@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 
 import { Tag } from "../components/brief/Tag.js";
+import { CountryMotif } from "../components/brief/CountryMotif.js";
 import { SiteHeader } from "../components/SiteHeader.js";
 import {
   buildPlaceholderIssues,
+  englishNameFor,
   type IssueSummary,
 } from "../content/brief.js";
 import { ApiError, countriesApi, type Country } from "../lib/api.js";
@@ -89,7 +91,7 @@ export function CountryIssuesPage() {
   }
 
   const groups = groupByYear(issues);
-  const englishName = country.code === "TZ" ? "TANZANIA" : country.code;
+  const englishName = englishNameFor(country.code);
 
   return (
     <div className="min-h-screen bg-paper">
@@ -102,7 +104,12 @@ export function CountryIssuesPage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-5xl px-6 pt-5 pb-8">
+        <div className="relative mx-auto max-w-5xl px-6 pt-5 pb-10">
+          <CountryMotif
+            code={country.code}
+            className="pointer-events-none absolute right-0 bottom-0 hidden h-32 w-80 text-white/[0.17] lg:block"
+          />
+
           <nav
             aria-label="面包屑"
             className="flex items-center gap-2 text-xs text-white/40"
@@ -127,12 +134,9 @@ export function CountryIssuesPage() {
                 {country.name}
               </h1>
               <p className="mt-1 text-[10px] tracking-[0.34em] text-white/35">
-                {country.code} · {englishName}
+                {country.code} · {englishName} · 共 {issues.length} 期
               </p>
             </div>
-            <span className="ml-auto hidden text-sm text-white/40 sm:block">
-              共 {issues.length} 期
-            </span>
           </div>
         </div>
       </header>
