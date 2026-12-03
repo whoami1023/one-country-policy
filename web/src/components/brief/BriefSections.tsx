@@ -169,74 +169,129 @@ function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
 
 function PointCard({ item, index }: { item: PointItem; index: number }) {
   const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<"original" | "translation">("original");
 
   return (
-    <article className="relative rounded-md border border-stone-200 bg-white px-4 py-3.5 pl-11">
-      <span className="absolute top-4 left-4 font-serif text-sm font-bold text-stone-300">
-        {index + 1}
-      </span>
-      <h3 className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-stone-800">
-        {item.title}
-        {item.tag ? <Tag tag={item.tag} /> : null}
-      </h3>
-      <p className="mt-1 text-sm leading-7 text-stone-600">{item.body}</p>
+    <>
+      <article className="relative rounded-md border border-stone-200 bg-white px-4 py-3.5 pl-11">
+        <span className="absolute top-4 left-4 font-serif text-sm font-bold text-stone-300">
+          {index + 1}
+        </span>
+        <h3 className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-stone-800">
+          {item.title}
+          {item.tag ? <Tag tag={item.tag} /> : null}
+        </h3>
+        <p className="mt-1 text-sm leading-7 text-stone-600">{item.body}</p>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400">
-        <span>发布于 {item.date}</span>
-        <span className="text-stone-300">·</span>
-        <a
-          href={item.url}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="text-emerald-800 underline-offset-4 hover:underline"
-        >
-          原文 ↗
-        </a>
-      </div>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400">
+          <span>发布于 {item.date}</span>
+          <span className="text-stone-300">·</span>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-emerald-800 underline-offset-4 hover:underline"
+          >
+            原文 ↗
+          </a>
+        </div>
 
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        className="group mt-3 flex w-full items-center gap-2 border-t border-stone-100 pt-2.5 text-left text-[11px] text-stone-500 transition hover:text-ink"
-      >
-        <span className="text-[9px] tracking-[0.22em] text-stone-400">SOURCE</span>
-        <span>{open ? "收起原文与译文" : "查看原文与译文"}</span>
-        <svg
-          viewBox="0 0 12 8"
-          aria-hidden="true"
-          className={`ml-auto h-2 w-3 text-stone-400 transition-transform group-hover:text-emerald-800 ${
-            open ? "rotate-180" : ""
-          }`}
+        <button
+          type="button"
+          onClick={() => {
+            setTab("original");
+            setOpen(true);
+          }}
+          className="group mt-3 flex w-full items-center gap-2 border-t border-stone-100 pt-2.5 text-left text-[11px] text-stone-500 transition hover:text-ink"
         >
-          <path
-            d="M1 1.5 6 6.5 11 1.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
+          <span className="text-[9px] tracking-[0.22em] text-stone-400">SOURCE</span>
+          <span>阅读全文</span>
+          <span className="text-stone-300">·</span>
+          <span className="text-stone-400">原文与机器译文</span>
+          <span className="ml-auto text-stone-400 transition group-hover:text-emerald-800">
+            ↗
+          </span>
+        </button>
+      </article>
 
       {open ? (
-        <div className="mt-3 grid gap-4 rounded-md bg-stone-50 px-3.5 py-3 sm:grid-cols-2">
-          <div>
-            <p className="text-[10px] tracking-[0.2em] text-stone-400">原文</p>
-            <p className="mt-1.5 max-h-64 overflow-y-auto pr-2 text-[13px] leading-6 text-stone-600 italic">
-              “{item.original}”
-            </p>
-          </div>
-          <div className="sm:border-l sm:border-stone-200 sm:pl-4">
-            <p className="text-[10px] tracking-[0.2em] text-stone-400">中文译文</p>
-            <p className="mt-1.5 max-h-64 overflow-y-auto pr-2 text-[13px] leading-6 text-stone-700">
-              {item.translation}
-            </p>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={item.title}
+          onClick={() => setOpen(false)}
+        >
+          <div
+            className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg bg-white shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="flex items-start justify-between gap-4 border-b border-stone-200 px-5 py-4">
+              <div className="min-w-0">
+                <p className="text-[10px] tracking-[0.22em] text-stone-400">
+                  SOURCE
+                </p>
+                <h4 className="mt-1 font-serif text-base text-ink">{item.title}</h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="关闭"
+                className="rounded-md border border-stone-200 px-2 py-1 text-xs text-stone-500 transition hover:border-ink hover:text-ink"
+              >
+                关闭
+              </button>
+            </header>
+
+            <div className="flex gap-4 border-b border-stone-200 px-5">
+              {(
+                [
+                  ["original", "原文"],
+                  ["translation", "中文译文"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setTab(key)}
+                  className={`-mb-px border-b-2 pb-2.5 pt-3 text-sm transition ${
+                    tab === key
+                      ? "border-ink text-ink"
+                      : "border-transparent text-stone-400 hover:text-stone-600"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+              {tab === "original" ? (
+                <div className="whitespace-pre-wrap text-[13px] leading-7 text-stone-600 italic">
+                  {item.original}
+                </div>
+              ) : (
+                <div className="whitespace-pre-wrap text-[13px] leading-7 text-stone-700">
+                  {item.translation}
+                </div>
+              )}
+            </div>
+
+            <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 px-5 py-3 text-[11px] text-stone-400">
+              <span>译文由机器翻译生成，仅供阅读参考。</span>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="text-emerald-800 underline-offset-4 hover:underline"
+              >
+                在来源网站打开 ↗
+              </a>
+            </footer>
           </div>
         </div>
       ) : null}
-    </article>
+    </>
   );
 }
 

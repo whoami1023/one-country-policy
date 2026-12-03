@@ -18,7 +18,7 @@ export function createApp(): express.Express {
   const app = express();
 
   app.disable("x-powered-by");
-  app.use(express.json({ limit: "64kb" }));
+  app.use(express.json({ limit: "1mb" }));
   app.use("/api", requireSameOrigin);
 
   app.get("/api/health", (_req, res) => {
@@ -67,3 +67,4 @@ export function createApp(): express.Express {
 
   return app;
 }
+// body limit raised for long-form article payloads

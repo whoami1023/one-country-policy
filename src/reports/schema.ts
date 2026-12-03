@@ -17,8 +17,8 @@ const hotItemSchema = itemSchema.extend({
 });
 
 const pointItemSchema = hotItemSchema.extend({
-  original: z.string().trim().min(1).max(20000),
-  translation: z.string().trim().min(1).max(20000),
+  original: z.string().trim().min(1).max(50000),
+  translation: z.string().trim().min(1).max(50000),
 });
 const judgmentSchema = z.object({
   title: z.string().trim().min(1).max(200),
