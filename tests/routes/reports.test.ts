@@ -121,6 +121,8 @@ function payload(issueLabel = "2026-w49") {  return {
             body: "内容",
             date: "2026-11-24",
             url: "https://example.com/p",
+            original: "Original source sentence.",
+            translation: "原文的中文译文。",
           },
         ],
       },
@@ -313,6 +315,17 @@ describe("report API", () => {
       .set("Origin", ORIGIN)
       .send(missingPointsUrl);
     expect(badPoint.status).toBe(400);
+
+    const missingOriginal = payload() as unknown as {
+      sections: Array<{ items: Array<Record<string, unknown>> }>;
+    };
+    const firstSource = missingOriginal.sections[3]?.items[0];
+    if (firstSource) delete firstSource["original"];
+    const badOriginal = await adminAgent
+      .post("/api/admin/countries/tz/reports")
+      .set("Origin", ORIGIN)
+      .send(missingOriginal);
+    expect(badOriginal.status).toBe(400);
 
     const missingEventUrl = payload() as unknown as {
       sections: Array<{

@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import type {
   BriefSection,
   EventCategory,
+  PointItem,
   SourceItem,
   Topic,
 } from "../../content/brief.js";
@@ -166,6 +167,79 @@ function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
   );
 }
 
+function PointCard({ item, index }: { item: PointItem; index: number }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <article className="relative rounded-md border border-stone-200 bg-white px-4 py-3.5 pl-11">
+      <span className="absolute top-4 left-4 font-serif text-sm font-bold text-stone-300">
+        {index + 1}
+      </span>
+      <h3 className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-stone-800">
+        {item.title}
+        {item.tag ? <Tag tag={item.tag} /> : null}
+      </h3>
+      <p className="mt-1 text-sm leading-7 text-stone-600">{item.body}</p>
+
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400">
+        <span>发布于 {item.date}</span>
+        <span className="text-stone-300">·</span>
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="text-emerald-800 underline-offset-4 hover:underline"
+        >
+          原文 ↗
+        </a>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="group mt-3 flex w-full items-center gap-2 border-t border-stone-100 pt-2.5 text-left text-[11px] text-stone-500 transition hover:text-ink"
+      >
+        <span className="text-[9px] tracking-[0.22em] text-stone-400">SOURCE</span>
+        <span>{open ? "收起原文与译文" : "查看原文与译文"}</span>
+        <svg
+          viewBox="0 0 12 8"
+          aria-hidden="true"
+          className={`ml-auto h-2 w-3 text-stone-400 transition-transform group-hover:text-emerald-800 ${
+            open ? "rotate-180" : ""
+          }`}
+        >
+          <path
+            d="M1 1.5 6 6.5 11 1.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+
+      {open ? (
+        <div className="mt-3 grid gap-4 rounded-md bg-stone-50 px-3.5 py-3 sm:grid-cols-2">
+          <div>
+            <p className="text-[10px] tracking-[0.2em] text-stone-400">原文</p>
+            <p className="mt-1.5 text-[13px] leading-6 text-stone-600 italic">
+              “{item.original}”
+            </p>
+          </div>
+          <div className="sm:border-l sm:border-stone-200 sm:pl-4">
+            <p className="text-[10px] tracking-[0.2em] text-stone-400">中文译文</p>
+            <p className="mt-1.5 text-[13px] leading-6 text-stone-700">
+              {item.translation}
+            </p>
+          </div>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
 function NumberedCards({ items }: { items: SourceItem[] }) {
   return (
     <div className="grid gap-3">
@@ -245,7 +319,13 @@ export function BriefSectionView({ section }: { section: BriefSection }) {
         </div>
       ) : null}
 
-      {section.kind === "points" ? <NumberedCards items={section.items} /> : null}
+      {section.kind === "points" ? (
+        <div className="grid gap-3">
+          {section.items.map((item, index) => (
+            <PointCard key={`${item.title}-${index}`} item={item} index={index} />
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

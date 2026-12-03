@@ -40,7 +40,7 @@ npm run dev
 
 管理员在 `/admin/reports` 选择国家 → 点「填入模板」→ 修改 JSON → 「保存草稿」或「保存并发布」。草稿只有管理员可见；发布后普通用户才能在期次列表和简报页看到。已录入的期次可以「发布 / 转为草稿 / 删除」，同一国家、同一 `issueLabel` 再次保存会覆盖原内容。
 
-顶层字段：`issueLabel`（如 `2026-W49`）、`dateRange`、`headline`、`summary`、`deck`、`tags`、`sections`。`sections` 支持四种类型：`hot` / `topic` / `judgments` / `points`，服务端用 zod 校验，格式错误会返回具体字段路径。`topic`（专题聚合）用 `topics` 数组承载一个或多个专题，每个专题有独立的事件时间轴；`hot` 与 `points` 中的每一条都必须带 `date`（发表日期）和 `url`（原文链接，完整 URL），专题时间轴的每个事件同样需要 `url`。
+顶层字段：`issueLabel`（如 `2026-W49`）、`dateRange`、`headline`、`summary`、`deck`、`tags`、`sections`。`sections` 支持四种类型：`hot` / `topic` / `judgments` / `points`，服务端用 zod 校验，格式错误会返回具体字段路径。`topic`（专题聚合）用 `topics` 数组承载一个或多个专题，每个专题有独立的事件时间轴；`hot` 与 `points` 中的每一条都必须带 `date`（发表日期）和 `url`（原文链接，完整 URL），专题时间轴的每个事件同样需要 `url`。`points`（项目前线、法规雷达、第三方棋手、中方落子、权力水位）中的每一条还必须提供 `original`（原文正文摘录）与 `translation`（中文译文），页面可展开对照查看。
 
 ## Production
 
