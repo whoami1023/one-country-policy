@@ -167,6 +167,54 @@ function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
   );
 }
 
+function ArticleBody({
+  text,
+  variant,
+}: {
+  text: string;
+  variant: "original" | "translation";
+}) {
+  const paragraphs = text
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      {paragraphs.map((paragraph, index) => {
+        const isHeading =
+          paragraph.length <= 48 &&
+          !/[.。!?！？:：;,，]$/.test(paragraph) &&
+          !paragraph.includes("\n");
+
+        if (isHeading) {
+          return (
+            <h5
+              key={index}
+              className="mt-6 mb-2 text-[11px] tracking-[0.18em] text-stone-400 uppercase first:mt-0"
+            >
+              {paragraph}
+            </h5>
+          );
+        }
+
+        return (
+          <p
+            key={index}
+            className={`mb-3.5 text-[15px] leading-8 last:mb-0 ${
+              variant === "original"
+                ? "text-stone-600 italic"
+                : "text-stone-800"
+            }`}
+          >
+            {paragraph}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 function PointCard({ item, index }: { item: PointItem; index: number }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"original" | "translation">("original");
@@ -267,13 +315,9 @@ function PointCard({ item, index }: { item: PointItem; index: number }) {
 
             <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
               {tab === "original" ? (
-                <div className="whitespace-pre-wrap text-[13px] leading-7 text-stone-600 italic">
-                  {item.original}
-                </div>
+                <ArticleBody text={item.original} variant="original" />
               ) : (
-                <div className="whitespace-pre-wrap text-[13px] leading-7 text-stone-700">
-                  {item.translation}
-                </div>
+                <ArticleBody text={item.translation} variant="translation" />
               )}
             </div>
 
