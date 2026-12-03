@@ -69,6 +69,7 @@ function payload(issueLabel = "2026-w49") {  return {
             tag: { label: "涉华", tone: "new" },
             date: "2026-11-24",
             url: "https://example.com/a",
+            why: "直接影响中资项目与本周舆论。",
           },
         ],
       },
@@ -339,6 +340,17 @@ describe("report API", () => {
       .set("Origin", ORIGIN)
       .send(missingEventUrl);
     expect(badEvent.status).toBe(400);
+
+    const missingWhy = payload() as unknown as {
+      sections: Array<{ items: Array<Record<string, unknown>> }>;
+    };
+    const firstWhy = missingWhy.sections[0]?.items[0];
+    if (firstWhy) delete firstWhy["why"];
+    const badWhy = await adminAgent
+      .post("/api/admin/countries/tz/reports")
+      .set("Origin", ORIGIN)
+      .send(missingWhy);
+    expect(badWhy.status).toBe(400);
   });
 
   it("deletes an issue", async () => {

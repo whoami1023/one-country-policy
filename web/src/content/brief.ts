@@ -10,7 +10,7 @@ export type SourceItem = {
   url: string;
 };
 
-export type HotItem = SourceItem;
+export type HotItem = SourceItem & { why: string };
 export type PointItem = SourceItem & {
   original: string;
   translation: string;
@@ -123,6 +123,7 @@ export function buildReportTemplate(country: {
             tag: { label: "涉华", tone: "new" },
             date: "2026-11-24",
             url: "https://example.com/article",
+            why: "说明它为什么构成本周头条：直接影响、涉华程度、舆论强度或不可逆性。",
           },
         ],
       },

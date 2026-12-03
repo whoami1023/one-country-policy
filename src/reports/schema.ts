@@ -11,12 +11,16 @@ const itemSchema = z.object({
   tag: tagSchema.optional(),
 });
 
-const hotItemSchema = itemSchema.extend({
+const sourcedItemSchema = itemSchema.extend({
   date: z.string().trim().min(1).max(40),
   url: z.string().trim().url("原文链接需为完整 URL").max(500),
 });
 
-const pointItemSchema = hotItemSchema.extend({
+const hotItemSchema = sourcedItemSchema.extend({
+  why: z.string().trim().min(1).max(600),
+});
+
+const pointItemSchema = sourcedItemSchema.extend({
   original: z.string().trim().min(1).max(50000),
   translation: z.string().trim().min(1).max(50000),
 });

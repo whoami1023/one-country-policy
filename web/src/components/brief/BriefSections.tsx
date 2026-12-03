@@ -3,8 +3,8 @@ import { useMemo, useState } from "react";
 import type {
   BriefSection,
   EventCategory,
+  HotItem,
   PointItem,
-  SourceItem,
   Topic,
 } from "../../content/brief.js";
 import { Tag } from "./Tag.js";
@@ -349,7 +349,7 @@ function PointCard({ item, index }: { item: PointItem; index: number }) {
   );
 }
 
-function NumberedCards({ items }: { items: SourceItem[] }) {
+function NumberedCards({ items }: { items: HotItem[] }) {
   return (
     <div className="grid gap-3">
       {items.map((item, index) => (
@@ -365,6 +365,15 @@ function NumberedCards({ items }: { items: SourceItem[] }) {
             {item.tag ? <Tag tag={item.tag} /> : null}
           </h3>
           <p className="mt-1 text-sm leading-7 text-stone-600">{item.body}</p>
+
+          <div className="mt-3 rounded-md border-l-[3px] border-amber-600/70 bg-[#f8eed7]/60 px-3.5 py-2.5">
+            <p className="text-[10px] tracking-[0.2em] text-amber-800">
+              为什么是头条
+            </p>
+            <p className="mt-1 text-[13px] leading-6 text-stone-700">
+              {item.why}
+            </p>
+          </div>
 
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400">
             <span>发布于 {item.date}</span>
