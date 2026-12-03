@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "react-router";
 
 import { Shell } from "../components/Shell.js";
@@ -44,6 +44,7 @@ export function AdminReportsPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const selectedCountry = useMemo(
     () => countries.find((country) => country.code === selectedCode) ?? null,
@@ -95,6 +96,24 @@ export function AdminReportsPage() {
     setText(JSON.stringify(buildReportTemplate(selectedCountry), null, 2));
     setError(null);
     setNotice(null);
+  }
+
+  async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    setError(null);
+    setNotice(null);
+
+    try {
+      const content = await file.text();
+      JSON.parse(content);
+      setText(content);
+      setNotice(`已读取 ${file.name}，请检查后保存。`);
+    } catch {
+      setError("文件不是有效的 JSON，请检查后重试。");
+    }
   }
 
   async function handleSave(status: ReportStatus) {
@@ -199,6 +218,22 @@ export function AdminReportsPage() {
             className="h-10 rounded-md border border-stone-300 px-4 text-sm text-stone-600 transition hover:border-ink hover:text-ink disabled:opacity-40"
           >
             填入模板
+          </button>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            onChange={(event) => void handleFileChange(event)}
+            className="hidden"
+          />
+
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="h-10 rounded-md border border-stone-300 px-4 text-sm text-stone-600 transition hover:border-ink hover:text-ink"
+          >
+            选择 JSON 文件
           </button>
 
           <button

@@ -1,0 +1,171 @@
+{
+  "issueLabel": "2026-W50",
+  "dateRange": "11-30 — 12-07",
+  "headline": "本周焦点标题",
+  "summary": "期次列表使用的一行摘要。",
+  "deck": "报头导语：本期最值得关注的变化，以及它为什么重要。",
+  "tags": [
+    { "label": "涉华", "tone": "new" },
+    { "label": "项目", "tone": "talk" }
+  ],
+  "sections": [
+    {
+      "kind": "hot",
+      "id": "s1",
+      "no": "一",
+      "title": "风暴眼",
+      "hint": "本周头条 · 涉华事件 · 舆论爆点",
+      "items": [
+        {
+          "title": "本周最具冲击力的头条",
+          "body": "展开事件本身、信源层级与后续影响。",
+          "tag": { "label": "涉华", "tone": "new" },
+          "date": "2026-12-03",
+          "url": "https://example.com/article-1",
+          "why": "说明它为什么构成本周头条：直接影响、涉华程度、舆论强度或不可逆性。"
+        },
+        {
+          "title": "第二条头条事件",
+          "body": "展开事件本身、信源层级与后续影响。",
+          "tag": { "label": "舆论", "tone": "talk" },
+          "date": "2026-12-02",
+          "url": "https://example.com/article-2",
+          "why": "说明它为什么值得排在第二条：影响范围、涉华程度或舆论强度。"
+        },
+        {
+          "title": "第三条头条事件",
+          "body": "展开事件本身、信源层级与后续影响。",
+          "tag": { "label": "项目", "tone": "none" },
+          "date": "2026-12-01",
+          "url": "https://example.com/article-3",
+          "why": "说明它为什么值得关注：是否是本周新增变量。"
+        }
+      ]
+    },
+    {
+      "kind": "topic",
+      "id": "s2",
+      "no": "二",
+      "title": "专题聚合",
+      "hint": "一个专题 · 一条时间轴",
+      "topics": [
+        {
+          "title": "本周专题",
+          "dek": "说明为什么值得单独跟踪。",
+          "status": "跟踪中",
+          "events": [
+            {
+              "date": "2026-11-24",
+              "title": "专题起点",
+              "note": "记录一手信源与当事方。",
+              "category": "project",
+              "url": "https://example.com/article"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "judgments",
+      "id": "s3",
+      "no": "三",
+      "title": "棋局前瞻",
+      "hint": "研判与跟踪",
+      "overview": "把本周各板块事件放在一起看，筛出涉及中方利益的部分。",
+      "items": [
+        {
+          "title": "本周形势判断",
+          "body": "把事实收敛成可执行的判断：发生了什么、意味着什么、下一步看什么。",
+          "confidence": "中",
+          "chinaExposure": ["风暴眼：本周涉华事件", "项目前线：中资项目进展"],
+          "watch": ["需要核验的进度节点", "可能改变判断的政策或合同"]
+        }
+      ]
+    },
+    {
+      "kind": "points",
+      "id": "s4",
+      "no": "四",
+      "title": "项目前线",
+      "hint": "签约 · 开工 · 融资 · 停摆",
+      "items": [
+        {
+          "title": "项目动态",
+          "body": "新签、开工、融资、延期或撤出。",
+          "date": "2026-12-03",
+          "url": "https://example.com/article",
+          "original": "Source article body text.",
+          "translation": "原文正文的中文译文。"
+        }
+      ]
+    },
+    {
+      "kind": "points",
+      "id": "s5",
+      "no": "五",
+      "title": "法规雷达",
+      "hint": "公报 · 税则 · 监管",
+      "items": [
+        {
+          "title": "法规动态",
+          "body": "公报编号、主管部门、生效时间与新增义务。",
+          "date": "2026-12-03",
+          "url": "https://example.com/article",
+          "original": "Source article body text.",
+          "translation": "原文正文的中文译文。"
+        }
+      ]
+    },
+    {
+      "kind": "points",
+      "id": "s6",
+      "no": "六",
+      "title": "第三方棋手",
+      "hint": "美欧日 · 机制化动作",
+      "items": [
+        {
+          "title": "外部力量动作",
+          "body": "区分机制性表态与实际资源投入。",
+          "date": "2026-12-03",
+          "url": "https://example.com/article",
+          "original": "Source article body text.",
+          "translation": "原文正文的中文译文。"
+        }
+      ]
+    },
+    {
+      "kind": "points",
+      "id": "s7",
+      "no": "七",
+      "title": "中方落子",
+      "hint": "政策与博弈",
+      "items": [
+        {
+          "title": "中方动作",
+          "body": "使馆、部委与企业的公开动作与博弈策略。",
+          "date": "2026-12-03",
+          "url": "https://example.com/article",
+          "original": "Source article body text.",
+          "translation": "原文正文的中文译文。"
+        }
+      ]
+    },
+    {
+      "kind": "points",
+      "id": "s8",
+      "no": "八",
+      "title": "权力水位",
+      "hint": "任免 · 选举 · 派系",
+      "items": [
+        {
+          "title": "人事与政治",
+          "body": "任免、调查、选举与派系变化。",
+          "date": "2026-12-03",
+          "url": "https://example.com/article",
+          "original": "Source article body text.",
+          "translation": "原文正文的中文译文。"
+        }
+      ]
+    }
+  ]
+}
