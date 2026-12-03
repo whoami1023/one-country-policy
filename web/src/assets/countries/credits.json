@@ -7,14 +7,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Amboseli_park-_Mount_Kilimanjaro.jpg",
     "file": "tz.jpg"
   },
-  "eg": {
-    "title": "Giza Pyramids Panorama.jpg",
-    "author": "Benjamin Inbar",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Giza_Pyramids_Panorama.jpg",
-    "file": "eg.jpg"
-  },
   "ng": {
     "title": "Zuma Rock in the dry season.jpg",
     "author": "Hui Linbo",
@@ -39,28 +31,68 @@
     "source": "https://commons.wikimedia.org/wiki/File:MtKenya_gletscher.jpg",
     "file": "ke.jpg"
   },
-  "dz": {
-    "title": "Martyrs Memorial. Algiers, Algeria.jpg",
-    "author": "Boumediene15",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Martyrs_Memorial._Algiers,_Algeria.jpg",
-    "file": "dz.jpg"
+  "gn": {
+    "title": "Grande Mosquée Fayçal de Conakry 3.jpg",
+    "author": "Mohamed Finando",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_Fay%C3%A7al_de_Conakry_3.jpg",
+    "file": "gn.jpg"
   },
-  "ma": {
-    "title": "Koutoubia Mosque,Marrakech,Morocco.jpg",
-    "author": "Marcin Sochacki (Wanted)",
+  "ne": {
+    "title": "Grand Mosque Agadez.jpg",
+    "author": "Aminucrus",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Koutoubia_Mosque,Marrakech,Morocco.jpg",
-    "file": "ma.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Mosque_Agadez.jpg",
+    "file": "ne.jpg"
   },
-  "gh": {
-    "title": "Independence arch at sunset 2.jpg",
-    "author": "Kwameghana(Bright Kwame Ayisi)",
+  "sz": {
+    "title": "Sibebe.jpg",
+    "author": "August Dominus",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Independence_arch_at_sunset_2.jpg",
-    "file": "gh.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Sibebe.jpg",
+    "file": "sz.jpg"
+  },
+  "cd": {
+    "title": "An aerial view of the towering volcanic peak of Mt. Nyiragongo.jpg",
+    "author": "MONUSCO / Neil Wetmore",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_the_towering_volcanic_peak_of_Mt._Nyiragongo.jpg",
+    "file": "cd.jpg"
+  },
+  "zw": {
+    "title": "Great-Zimbabwe.jpg",
+    "author": "Image taken by Jan Derk in 1997 in Zimbabwe.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Great-Zimbabwe.jpg",
+    "file": "zw.jpg"
+  },
+  "zm": {
+    "title": "Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 05.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg",
+    "file": "zm.jpg"
+  },
+  "ao": {
+    "title": "Kalandula waterfalls of the Lucala-River in Malange, Angola.JPG",
+    "author": "Paulo César Santos",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalandula_waterfalls_of_the_Lucala-River_in_Malange,_Angola.JPG",
+    "file": "ao.jpg"
+  },
+  "et": {
+    "title": "Rock-Hewn Churches, Lalibela-107577.jpg",
+    "author": "Francesco Bandarin",
+    "license": "CC BY-SA 3.0 igo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock-Hewn_Churches,_Lalibela-107577.jpg",
+    "file": "et.jpg"
   }
 }

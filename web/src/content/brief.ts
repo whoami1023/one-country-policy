@@ -74,14 +74,18 @@ export type BriefSection =
     };
 
 const ENGLISH_NAMES: Record<string, string> = {
-  TZ: "TANZANIA",
-  EG: "EGYPT",
   NG: "NIGERIA",
+  GN: "GUINEA",
+  NE: "NIGER",
+  ET: "ETHIOPIA",
+  SZ: "ESWATINI",
   ZA: "SOUTH AFRICA",
+  CD: "DR CONGO",
+  ZW: "ZIMBABWE",
   KE: "KENYA",
-  DZ: "ALGERIA",
-  MA: "MOROCCO",
-  GH: "GHANA",
+  ZM: "ZAMBIA",
+  TZ: "TANZANIA",
+  AO: "ANGOLA",
 };
 
 export function englishNameFor(code: string): string {
