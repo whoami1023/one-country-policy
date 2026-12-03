@@ -349,6 +349,46 @@ function PointCard({ item, index }: { item: PointItem; index: number }) {
   );
 }
 
+function WhyBlock({ why }: { why: string }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="mt-3">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="group flex w-full items-center gap-2 border-t border-stone-100 pt-2.5 text-left text-[11px] text-stone-500 transition hover:text-ink"
+      >
+        <span className="text-[9px] tracking-[0.22em] text-amber-700">WHY</span>
+        <span>{open ? "收起判断" : "为什么是头条"}</span>
+        <svg
+          viewBox="0 0 12 8"
+          aria-hidden="true"
+          className={`ml-auto h-2 w-3 text-stone-400 transition-transform group-hover:text-amber-700 ${
+            open ? "rotate-180" : ""
+          }`}
+        >
+          <path
+            d="M1 1.5 6 6.5 11 1.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+
+      {open ? (
+        <div className="mt-2 rounded-md border-l-[3px] border-amber-600/70 bg-[#f8eed7]/60 px-3.5 py-2.5">
+          <p className="text-[13px] leading-6 text-stone-700">{why}</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function NumberedCards({ items }: { items: HotItem[] }) {
   return (
     <div className="grid gap-3">
@@ -366,15 +406,6 @@ function NumberedCards({ items }: { items: HotItem[] }) {
           </h3>
           <p className="mt-1 text-sm leading-7 text-stone-600">{item.body}</p>
 
-          <div className="mt-3 rounded-md border-l-[3px] border-amber-600/70 bg-[#f8eed7]/60 px-3.5 py-2.5">
-            <p className="text-[10px] tracking-[0.2em] text-amber-800">
-              为什么是头条
-            </p>
-            <p className="mt-1 text-[13px] leading-6 text-stone-700">
-              {item.why}
-            </p>
-          </div>
-
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400">
             <span>发布于 {item.date}</span>
             <span className="text-stone-300">·</span>
@@ -387,6 +418,8 @@ function NumberedCards({ items }: { items: HotItem[] }) {
               原文 ↗
             </a>
           </div>
+
+          <WhyBlock why={item.why} />
         </article>
       ))}
     </div>
