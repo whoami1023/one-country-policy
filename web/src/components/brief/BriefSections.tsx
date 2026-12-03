@@ -39,16 +39,26 @@ function SectionHead({ section }: { section: BriefSection }) {
   );
 }
 
+function dateRank(value: string): number {
+  const match = value.match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+  if (!match) return 0;
+
+  const year = Number(match[1]);
+  const month = match[2]?.length === 2 ? Number(match[2]) : 0;
+  const day = match[3]?.length === 2 ? Number(match[3]) : 0;
+  return year * 10000 + month * 100 + day;
+}
+
 function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
   const [filter, setFilter] = useState<EventCategory | "all">("all");
   const [expanded, setExpanded] = useState(false);
-  const events = useMemo(
-    () =>
+  const events = useMemo(() => {
+    const filtered =
       filter === "all"
         ? topic.events
-        : topic.events.filter((event) => event.category === filter),
-    [filter, topic.events],
-  );
+        : topic.events.filter((event) => event.category === filter);
+    return [...filtered].sort((a, b) => dateRank(b.date) - dateRank(a.date));
+  }, [filter, topic.events]);
 
   return (
     <div>
