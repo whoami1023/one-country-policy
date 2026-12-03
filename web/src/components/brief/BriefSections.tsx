@@ -51,7 +51,7 @@ function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
   return (
     <div>
       <div className="mb-1 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] tracking-[0.24em] text-stone-400">
+        <span className="text-[13px] font-medium tracking-[0.2em] text-stone-500">
           专题 {String(index + 1).padStart(2, "0")}
         </span>
         <span className="rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-800">
