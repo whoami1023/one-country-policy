@@ -209,14 +209,14 @@ export function BriefSectionView({ section }: { section: BriefSection }) {
       {section.kind === "hot" ? <NumberedCards items={section.items} /> : null}
 
       {section.kind === "topic" ? (
-        <div className="space-y-10">
+        <div className="space-y-4">
           {section.topics.map((topic, index) => (
-            <div
+            <article
               key={`${topic.title}-${index}`}
-              className={index > 0 ? "border-t border-stone-200 pt-8" : ""}
+              className="rounded-lg border border-stone-200 bg-white px-5 py-5 sm:px-6 sm:py-6"
             >
               <TopicBlock topic={topic} index={index} />
-            </div>
+            </article>
           ))}
         </div>
       ) : null}
