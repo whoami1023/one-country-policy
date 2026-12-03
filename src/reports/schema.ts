@@ -33,7 +33,6 @@ const topicSchema = z.object({
   dek: z.string().trim().min(1).max(1000),
   status: z.string().trim().min(1).max(20),
   events: z.array(eventSchema).min(1).max(50),
-  watchpoints: z.array(z.string().trim().min(1).max(300)).max(10).default([]),
 });
 
 const sectionBase = {

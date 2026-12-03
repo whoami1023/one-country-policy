@@ -27,7 +27,6 @@ export type Topic = {
   dek: string;
   status: string;
   events: TimelineEvent[];
-  watchpoints: string[];
 };
 
 export type Judgment = {
@@ -142,7 +141,6 @@ export function buildReportTemplate(country: {
               category: "policy",
             },
           ],
-          watchpoints: ["下一步需要验证的动作"],
         },
       },
       {

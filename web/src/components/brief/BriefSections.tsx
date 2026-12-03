@@ -110,19 +110,6 @@ function TopicTimeline({
           ))}
         </ol>
       )}
-
-      {section.topic.watchpoints.length > 0 ? (
-        <div className="mt-5 rounded-r-md border-l-[3px] border-emerald-700 bg-white px-4 py-3">
-          <p className="text-[11px] tracking-[0.16em] text-stone-400">跟踪要点</p>
-          <ul className="mt-2 space-y-1.5">
-            {section.topic.watchpoints.map((point) => (
-              <li key={point} className="text-sm leading-6 text-stone-700">
-                · {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
     </div>
   );
 }

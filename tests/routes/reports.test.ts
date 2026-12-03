@@ -81,7 +81,6 @@ function payload(issueLabel = "2026-w49") {  return {
           dek: "描述",
           status: "跟踪中",
           events: [{ date: "11-24", title: "事件", category: "project" }],
-          watchpoints: ["关注一"],
         },
       },
       {
