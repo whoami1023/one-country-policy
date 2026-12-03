@@ -5,6 +5,7 @@ import { CountryMotif } from "../components/brief/CountryMotif.js";
 import { Tag } from "../components/brief/Tag.js";
 import { SiteHeader } from "../components/SiteHeader.js";
 import { englishNameFor } from "../content/brief.js";
+import { countryPhoto } from "../content/country-photos.js";
 import {
   ApiError,
   countriesApi,
@@ -93,24 +94,35 @@ export function CountryIssuesPage() {
   }
 
   const englishName = englishNameFor(country.code);
+  const photo = countryPhoto(country.code);
 
   return (
     <div className="min-h-screen bg-paper">
       <SiteHeader wide />
 
-      <header className="relative overflow-hidden bg-ink text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(64,122,104,0.35),transparent_55%)]" />
+      <header className="relative min-h-[16rem] overflow-hidden bg-ink text-white">
+        {photo ? (
+          <img
+            src={photo.src}
+            alt=""
+            aria-hidden="true"
+            style={{ objectPosition: photo.position }}
+            className="absolute inset-0 h-full w-full object-cover opacity-100 brightness-105"
+          />
+        ) : (
+          <CountryMotif
+            code={country.code}
+            className="pointer-events-none absolute right-0 bottom-0 hidden h-32 w-80 text-white/[0.17] lg:block"
+          />
+        )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(64,122,104,0.3),transparent_55%)]" />
         <div
           className="relative h-1 w-full bg-[linear-gradient(90deg,#155a3d_0_48%,#e9c46a_48%_52%,#155a3d_52%_100%)]"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto max-w-5xl px-6 pt-5 pb-10">
-          <CountryMotif
-            code={country.code}
-            className="pointer-events-none absolute right-0 bottom-0 hidden h-32 w-80 text-white/[0.17] lg:block"
-          />
-
           <nav
             aria-label="面包屑"
             className="flex items-center gap-2 text-xs text-white/40"
@@ -140,6 +152,16 @@ export function CountryIssuesPage() {
             </div>
           </div>
         </div>
+        {photo ? (
+          <a
+            href={photo.source}
+            target="_blank"
+            rel="noreferrer"
+            className="absolute right-3 bottom-2 rounded-sm bg-ink/55 px-2 py-0.5 text-[9px] tracking-wide text-white/70 backdrop-blur-sm transition hover:text-white"
+          >
+            图：{photo.author} / {photo.license}
+          </a>
+        ) : null}
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-8">

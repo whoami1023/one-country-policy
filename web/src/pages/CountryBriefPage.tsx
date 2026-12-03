@@ -5,6 +5,7 @@ import { BriefSectionView } from "../components/brief/BriefSections.js";
 import { CountryMotif } from "../components/brief/CountryMotif.js";
 import { SiteHeader } from "../components/SiteHeader.js";
 import { englishNameFor } from "../content/brief.js";
+import { countryPhoto } from "../content/country-photos.js";
 import {
   ApiError,
   countriesApi,
@@ -125,6 +126,8 @@ export function CountryBriefPage() {
     );
   }
 
+  const photo = countryPhoto(country.code);
+
   return (
     <div className="min-h-screen bg-[#f4f1e9]">
       <div
@@ -135,8 +138,18 @@ export function CountryBriefPage() {
 
       <SiteHeader wide />
 
-      <header className="relative overflow-hidden bg-ink text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(64,122,104,0.35),transparent_55%)]" />
+      <header className="relative min-h-[21rem] overflow-hidden bg-ink text-white">
+        {photo ? (
+          <img
+            src={photo.src}
+            alt=""
+            aria-hidden="true"
+            style={{ objectPosition: photo.position }}
+            className="absolute inset-0 h-full w-full object-cover opacity-100 brightness-105"
+          />
+        ) : null}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(64,122,104,0.3),transparent_55%)]" />
         <div
           className="relative h-1 w-full bg-[linear-gradient(90deg,#155a3d_0_48%,#e9c46a_48%_52%,#155a3d_52%_100%)]"
           aria-hidden="true"
@@ -192,11 +205,13 @@ export function CountryBriefPage() {
               className="hidden shrink-0 flex-col items-end gap-3 lg:flex"
               aria-hidden="true"
             >
-              <CountryMotif
-                code={country.code}
-                className="h-36 w-80 text-white/[0.16]"
-              />
-              <div className="flex items-baseline gap-3 text-white/25">
+              {photo ? null : (
+                <CountryMotif
+                  code={country.code}
+                  className="h-36 w-80 text-white/[0.16]"
+                />
+              )}
+              <div className="flex items-baseline gap-3 text-white/40">
                 <span className="font-serif text-2xl">{country.code}</span>
                 <span className="text-[9px] tracking-[0.4em]">
                   {englishNameFor(country.code)}
@@ -205,6 +220,16 @@ export function CountryBriefPage() {
             </div>
           </div>
         </div>
+        {photo ? (
+          <a
+            href={photo.source}
+            target="_blank"
+            rel="noreferrer"
+            className="absolute right-4 bottom-2 rounded-sm bg-ink/55 px-2 py-0.5 text-[9px] tracking-wide text-white/70 backdrop-blur-sm transition hover:text-white"
+          >
+            图：{photo.author} / {photo.license}
+          </a>
+        ) : null}
       </header>
 
       <div className="mx-auto max-w-6xl px-6 pt-7 pb-24">

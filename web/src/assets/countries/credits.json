@@ -1,0 +1,66 @@
+{
+  "tz": {
+    "title": "Amboseli park- Mount Kilimanjaro.jpg",
+    "author": "Lafleursauvage",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amboseli_park-_Mount_Kilimanjaro.jpg",
+    "file": "tz.jpg"
+  },
+  "eg": {
+    "title": "Giza Pyramids Panorama.jpg",
+    "author": "Benjamin Inbar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giza_Pyramids_Panorama.jpg",
+    "file": "eg.jpg"
+  },
+  "ng": {
+    "title": "Zuma Rock in the dry season.jpg",
+    "author": "Hui Linbo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zuma_Rock_in_the_dry_season.jpg",
+    "file": "ng.jpg"
+  },
+  "za": {
+    "title": "Table Mountain from Blouberg, South Africa (4028515275).jpg",
+    "author": "South African Tourism from South Africa",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain_from_Blouberg,_South_Africa_(4028515275).jpg",
+    "file": "za.jpg"
+  },
+  "ke": {
+    "title": "MtKenya gletscher.jpg",
+    "author": "Josski at Dutch Wikipedia\n\n(Original text: Marc van Adrichem)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:MtKenya_gletscher.jpg",
+    "file": "ke.jpg"
+  },
+  "dz": {
+    "title": "Martyrs Memorial. Algiers, Algeria.jpg",
+    "author": "Boumediene15",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Martyrs_Memorial._Algiers,_Algeria.jpg",
+    "file": "dz.jpg"
+  },
+  "ma": {
+    "title": "Koutoubia Mosque,Marrakech,Morocco.jpg",
+    "author": "Marcin Sochacki (Wanted)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koutoubia_Mosque,Marrakech,Morocco.jpg",
+    "file": "ma.jpg"
+  },
+  "gh": {
+    "title": "Independence arch at sunset 2.jpg",
+    "author": "Kwameghana(Bright Kwame Ayisi)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Independence_arch_at_sunset_2.jpg",
+    "file": "gh.jpg"
+  }
+}
