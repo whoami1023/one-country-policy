@@ -10,9 +10,9 @@ import { Tag } from "./Tag.js";
 const CATEGORY_META: Record<EventCategory, { label: string; dot: string }> = {
   project: { label: "项目", dot: "border-emerald-700" },
   policy: { label: "法规", dot: "border-amber-600" },
-  external: { label: "外部力量", dot: "border-slate-500" },
-  china: { label: "中方动作", dot: "border-emerald-700" },
-  out: { label: "不计入", dot: "border-red-700" },
+  external: { label: "第三方", dot: "border-slate-500" },
+  china: { label: "中方", dot: "border-emerald-700" },
+  out: { label: "其他", dot: "border-red-700" },
 };
 
 const CONFIDENCE_TONES = {
