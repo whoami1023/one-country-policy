@@ -138,14 +138,14 @@ export function buildReportTemplate(country: {
             status: "跟踪中",
             events: [
               {
-                date: "11-24",
+                date: "2026-11-24",
                 title: "专题起点",
                 note: "记录一手信源与当事方。",
                 category: "project",
                 url: "https://example.com/article",
               },
               {
-                date: "11-27",
+                date: "2026-11-27",
                 title: "关键转折",
                 note: "标注是否改变既有判断。",
                 category: "policy",
