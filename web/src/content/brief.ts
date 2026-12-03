@@ -37,6 +37,8 @@ export type Judgment = {
   title: string;
   body: string;
   confidence: "高" | "中" | "低";
+  chinaExposure: string[];
+  watch: string[];
 };
 
 export type BriefSection =
@@ -62,6 +64,7 @@ export type BriefSection =
       no: string;
       title: string;
       hint?: string;
+      overview?: string;
       items: Judgment[];
     }
   | {
@@ -161,11 +164,15 @@ export function buildReportTemplate(country: {
         no: "三",
         title: "棋局前瞻",
         hint: "研判与跟踪",
+        overview:
+          "把本周各板块事件放在一起看，哪些直接涉及中方利益，哪些只是背景变量。",
         items: [
           {
             title: "本周形势判断",
             body: "把事实收敛成可执行的判断：发生了什么、意味着什么、下一步看什么。",
             confidence: "中",
+            chinaExposure: ["风暴眼：直接涉华事件", "项目前线：中资项目进展"],
+            watch: ["需要核验的进度节点", "可能改变判断的政策或合同"],
           },
         ],
       },

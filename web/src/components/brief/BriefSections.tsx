@@ -447,26 +447,66 @@ export function BriefSectionView({ section }: { section: BriefSection }) {
       ) : null}
 
       {section.kind === "judgments" ? (
-        <div className="grid gap-3">
-          {section.items.map((item, index) => (
-            <article
-              key={`${item.title}-${index}`}
-              className="relative rounded-md border border-stone-200 bg-white px-4 py-3.5 pl-11"
-            >
-              <span className="absolute top-4 left-4 font-serif text-sm font-bold text-stone-300">
-                {index + 1}
-              </span>
-              <h3 className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-stone-800">
-                {item.title}
-                <span
-                  className={`inline-block rounded-full border px-2 py-0.5 text-[11px] leading-5 ${CONFIDENCE_TONES[item.confidence]}`}
-                >
-                  置信度 {item.confidence}
+        <div>
+          {section.overview ? (
+            <p className="mb-5 rounded-md border-l-[3px] border-emerald-700 bg-white px-4 py-3 text-sm leading-7 text-stone-600">
+              {section.overview}
+            </p>
+          ) : null}
+
+          <div className="grid gap-3">
+            {section.items.map((item, index) => (
+              <article
+                key={`${item.title}-${index}`}
+                className="relative rounded-md border border-stone-200 bg-white px-4 py-3.5 pl-11"
+              >
+                <span className="absolute top-4 left-4 font-serif text-sm font-bold text-stone-300">
+                  {index + 1}
                 </span>
-              </h3>
-              <p className="mt-1 text-sm leading-7 text-stone-600">{item.body}</p>
-            </article>
-          ))}
+                <h3 className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-stone-800">
+                  {item.title}
+                  <span
+                    className={`inline-block rounded-full border px-2 py-0.5 text-[11px] leading-5 ${CONFIDENCE_TONES[item.confidence]}`}
+                  >
+                    置信度 {item.confidence}
+                  </span>
+                </h3>
+                <p className="mt-1 text-sm leading-7 text-stone-600">{item.body}</p>
+
+                <div className="mt-3 rounded-md border border-emerald-100 bg-emerald-50/50 px-3.5 py-2.5">
+                  <p className="text-[10px] tracking-[0.2em] text-emerald-800">
+                    涉及中方利益
+                  </p>
+                  <ul className="mt-1.5 space-y-1">
+                    {item.chinaExposure.map((exposure) => (
+                      <li
+                        key={exposure}
+                        className="text-[13px] leading-6 text-stone-700"
+                      >
+                        · {exposure}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-2 rounded-md border-l-[3px] border-amber-600/70 bg-[#f8eed7]/60 px-3.5 py-2.5">
+                  <p className="text-[10px] tracking-[0.2em] text-amber-800">
+                    后续关注
+                  </p>
+                  <ol className="mt-1.5 list-decimal space-y-1 pl-4">
+                    {item.watch.map((next) => (
+                      <li
+                        key={next}
+                        className="text-[13px] leading-6 text-stone-700"
+                      >
+                        {next}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       ) : null}
 

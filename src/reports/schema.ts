@@ -28,6 +28,8 @@ const judgmentSchema = z.object({
   title: z.string().trim().min(1).max(200),
   body: z.string().trim().min(1).max(4000),
   confidence: z.enum(["高", "中", "低"]),
+  chinaExposure: z.array(z.string().trim().min(1).max(300)).min(1).max(10),
+  watch: z.array(z.string().trim().min(1).max(300)).min(1).max(10),
 });
 
 const eventSchema = z.object({
@@ -65,6 +67,7 @@ export const sectionSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("judgments"),
     ...sectionBase,
+    overview: z.string().trim().max(1500).optional(),
     items: z.array(judgmentSchema).min(1).max(20),
   }),
   z.object({

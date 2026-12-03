@@ -110,7 +110,15 @@ function payload(issueLabel = "2026-w49") {  return {
         kind: "judgments",
         no: "三",
         title: "棋局前瞻",
-        items: [{ title: "判断", body: "内容", confidence: "中" }],
+        items: [
+          {
+            title: "判断",
+            body: "内容",
+            confidence: "中",
+            chinaExposure: ["风暴眼：事件一"],
+            watch: ["跟踪一"],
+          },
+        ],
       },
       {
         kind: "points",
@@ -351,6 +359,17 @@ describe("report API", () => {
       .set("Origin", ORIGIN)
       .send(missingWhy);
     expect(badWhy.status).toBe(400);
+
+    const missingExposure = payload() as unknown as {
+      sections: Array<{ items: Array<Record<string, unknown>> }>;
+    };
+    const firstJudgment = missingExposure.sections[2]?.items[0];
+    if (firstJudgment) delete firstJudgment["chinaExposure"];
+    const badExposure = await adminAgent
+      .post("/api/admin/countries/tz/reports")
+      .set("Origin", ORIGIN)
+      .send(missingExposure);
+    expect(badExposure.status).toBe(400);
   });
 
   it("deletes an issue", async () => {
