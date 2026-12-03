@@ -224,13 +224,13 @@ function PointCard({ item, index }: { item: PointItem; index: number }) {
         <div className="mt-3 grid gap-4 rounded-md bg-stone-50 px-3.5 py-3 sm:grid-cols-2">
           <div>
             <p className="text-[10px] tracking-[0.2em] text-stone-400">原文</p>
-            <p className="mt-1.5 text-[13px] leading-6 text-stone-600 italic">
+            <p className="mt-1.5 max-h-64 overflow-y-auto pr-2 text-[13px] leading-6 text-stone-600 italic">
               “{item.original}”
             </p>
           </div>
           <div className="sm:border-l sm:border-stone-200 sm:pl-4">
             <p className="text-[10px] tracking-[0.2em] text-stone-400">中文译文</p>
-            <p className="mt-1.5 text-[13px] leading-6 text-stone-700">
+            <p className="mt-1.5 max-h-64 overflow-y-auto pr-2 text-[13px] leading-6 text-stone-700">
               {item.translation}
             </p>
           </div>
