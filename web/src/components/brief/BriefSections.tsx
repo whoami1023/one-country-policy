@@ -66,17 +66,34 @@ function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
         type="button"
         onClick={() => setExpanded((value) => !value)}
         aria-expanded={expanded}
-        className="mt-4 inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 transition hover:border-emerald-700 hover:text-emerald-800"
+        className="group mt-5 flex w-full items-center gap-3 border-y border-stone-200 py-2.5 text-left transition hover:border-stone-300"
       >
-        <span
-          className={`text-[10px] transition-transform ${expanded ? "rotate-90" : ""}`}
-          aria-hidden="true"
-        >
-          ▶
+        <span className="text-[10px] tracking-[0.26em] text-stone-400">
+          TIMELINE
         </span>
-        {expanded
-          ? "收起时间轴"
-          : `展开时间轴 · ${topic.events.length} 个节点`}
+        <span className="h-3 w-px bg-stone-200" aria-hidden="true" />
+        <span className="text-sm text-stone-700 transition group-hover:text-ink">
+          {expanded ? "收起时间轴" : "展开时间轴"}
+        </span>
+        <span className="text-[11px] text-stone-400">
+          {topic.events.length} 个节点
+        </span>
+        <svg
+          viewBox="0 0 12 8"
+          aria-hidden="true"
+          className={`ml-auto h-2 w-3 text-stone-400 transition-transform group-hover:text-emerald-800 ${
+            expanded ? "rotate-180" : ""
+          }`}
+        >
+          <path
+            d="M1 1.5 6 6.5 11 1.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </button>
 
       {expanded ? (
