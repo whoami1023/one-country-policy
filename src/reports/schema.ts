@@ -50,7 +50,7 @@ export const sectionSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("topic"),
     ...sectionBase,
-    topic: topicSchema,
+    topics: z.array(topicSchema).min(1).max(5),
   }),
   z.object({
     kind: z.literal("judgments"),
@@ -88,7 +88,10 @@ export function countPoints(input: ReportInput): number {
 
   for (const section of input.sections) {
     if (section.kind === "topic") {
-      total += section.topic.events.length;
+      total += section.topics.reduce(
+        (sum, topic) => sum + topic.events.length,
+        0,
+      );
     } else {
       total += section.items.length;
     }

@@ -76,12 +76,20 @@ function payload(issueLabel = "2026-w49") {  return {
         kind: "topic",
         no: "二",
         title: "专题聚合",
-        topic: {
-          title: "专题",
-          dek: "描述",
-          status: "跟踪中",
-          events: [{ date: "11-24", title: "事件", category: "project" }],
-        },
+        topics: [
+          {
+            title: "专题",
+            dek: "描述",
+            status: "跟踪中",
+            events: [{ date: "11-24", title: "事件", category: "project" }],
+          },
+          {
+            title: "第二个专题",
+            dek: "描述二",
+            status: "观望",
+            events: [{ date: "11-25", title: "事件二", category: "external" }],
+          },
+        ],
       },
       {
         kind: "judgments",
@@ -146,7 +154,7 @@ describe("report API", () => {
     expect(list.status).toBe(200);
     expect(list.body.reports).toHaveLength(1);
     expect(list.body.reports[0].label).toBe("2026-W49");
-    expect(list.body.reports[0].points).toBe(4);
+    expect(list.body.reports[0].points).toBe(5);
     expect(list.body.reports[0].headline).toBe("测试焦点");
   });
 

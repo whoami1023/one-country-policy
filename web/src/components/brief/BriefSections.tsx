@@ -4,6 +4,7 @@ import type {
   BriefSection,
   EventCategory,
   SourceItem,
+  Topic,
 } from "../../content/brief.js";
 import { Tag } from "./Tag.js";
 
@@ -37,29 +38,28 @@ function SectionHead({ section }: { section: BriefSection }) {
   );
 }
 
-function TopicTimeline({
-  section,
-}: {
-  section: Extract<BriefSection, { kind: "topic" }>;
-}) {
+function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
   const [filter, setFilter] = useState<EventCategory | "all">("all");
   const events = useMemo(
     () =>
       filter === "all"
-        ? section.topic.events
-        : section.topic.events.filter((event) => event.category === filter),
-    [filter, section.topic.events],
+        ? topic.events
+        : topic.events.filter((event) => event.category === filter),
+    [filter, topic.events],
   );
 
   return (
     <div>
       <div className="mb-1 flex flex-wrap items-center gap-2">
+        <span className="text-[10px] tracking-[0.24em] text-stone-400">
+          专题 {String(index + 1).padStart(2, "0")}
+        </span>
         <span className="rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-800">
-          {section.topic.status}
+          {topic.status}
         </span>
       </div>
-      <h3 className="mt-2 font-serif text-lg text-ink">{section.topic.title}</h3>
-      <p className="mt-2 text-sm leading-7 text-stone-600">{section.topic.dek}</p>
+      <h3 className="mt-2 font-serif text-lg text-ink">{topic.title}</h3>
+      <p className="mt-2 text-sm leading-7 text-stone-600">{topic.dek}</p>
 
       <div className="mt-5 mb-4 flex flex-wrap gap-2">
         {(["all", "project", "policy", "external", "china", "out"] as const).map(
@@ -156,7 +156,18 @@ export function BriefSectionView({ section }: { section: BriefSection }) {
 
       {section.kind === "hot" ? <NumberedCards items={section.items} /> : null}
 
-      {section.kind === "topic" ? <TopicTimeline section={section} /> : null}
+      {section.kind === "topic" ? (
+        <div className="space-y-10">
+          {section.topics.map((topic, index) => (
+            <div
+              key={`${topic.title}-${index}`}
+              className={index > 0 ? "border-t border-stone-200 pt-8" : ""}
+            >
+              <TopicBlock topic={topic} index={index} />
+            </div>
+          ))}
+        </div>
+      ) : null}
 
       {section.kind === "judgments" ? (
         <div className="grid gap-3">

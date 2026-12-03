@@ -50,7 +50,7 @@ export type BriefSection =
       no: string;
       title: string;
       hint?: string;
-      topic: Topic;
+      topics: Topic[];
     }
   | {
       kind: "judgments";
@@ -123,25 +123,27 @@ export function buildReportTemplate(country: {
         no: "二",
         title: "专题聚合",
         hint: "一个专题 · 一条时间轴",
-        topic: {
-          title: "本周专题",
-          dek: "用一句话说明为什么值得单独跟踪。",
-          status: "跟踪中",
-          events: [
-            {
-              date: "11-24",
-              title: "专题起点",
-              note: "记录一手信源与当事方。",
-              category: "project",
-            },
-            {
-              date: "11-27",
-              title: "关键转折",
-              note: "标注是否改变既有判断。",
-              category: "policy",
-            },
-          ],
-        },
+        topics: [
+          {
+            title: "本周专题",
+            dek: "用一句话说明为什么值得单独跟踪。",
+            status: "跟踪中",
+            events: [
+              {
+                date: "11-24",
+                title: "专题起点",
+                note: "记录一手信源与当事方。",
+                category: "project",
+              },
+              {
+                date: "11-27",
+                title: "关键转折",
+                note: "标注是否改变既有判断。",
+                category: "policy",
+              },
+            ],
+          },
+        ],
       },
       {
         kind: "judgments",
