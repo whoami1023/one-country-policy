@@ -40,6 +40,7 @@ function SectionHead({ section }: { section: BriefSection }) {
 
 function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
   const [filter, setFilter] = useState<EventCategory | "all">("all");
+  const [expanded, setExpanded] = useState(false);
   const events = useMemo(
     () =>
       filter === "all"
@@ -61,63 +62,89 @@ function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
       <h3 className="mt-2 font-serif text-lg text-ink">{topic.title}</h3>
       <p className="mt-2 text-sm leading-7 text-stone-600">{topic.dek}</p>
 
-      <div className="mt-5 mb-4 flex flex-wrap gap-2">
-        {(["all", "project", "policy", "external", "china", "out"] as const).map(
-          (key) => {
-            const active = filter === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setFilter(key)}
-                className={`rounded-full border px-3 py-1 text-xs transition ${
-                  active
-                    ? "border-ink bg-ink text-white"
-                    : "border-stone-300 bg-white text-stone-600 hover:border-ink hover:text-ink"
-                }`}
-              >
-                {key === "all" ? "全部" : CATEGORY_META[key].label}
-              </button>
-            );
-          },
-        )}
-      </div>
+      <button
+        type="button"
+        onClick={() => setExpanded((value) => !value)}
+        aria-expanded={expanded}
+        className="mt-4 inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs text-stone-600 transition hover:border-emerald-700 hover:text-emerald-800"
+      >
+        <span
+          className={`text-[10px] transition-transform ${expanded ? "rotate-90" : ""}`}
+          aria-hidden="true"
+        >
+          ▶
+        </span>
+        {expanded
+          ? "收起时间轴"
+          : `展开时间轴 · ${topic.events.length} 个节点`}
+      </button>
 
-      {events.length === 0 ? (
-        <p className="rounded-md border border-dashed border-stone-300 px-4 py-6 text-sm text-stone-400">
-          该分类下暂无记录。
-        </p>
-      ) : (
-        <ol className="border-l-2 border-stone-300 pl-5">
-          {events.map((event, index) => (
-            <li key={`${event.date}-${index}`} className="relative pb-5 last:pb-0">
-              <span
-                className={`absolute top-1.5 -left-[26px] h-3 w-3 rounded-full border-2 bg-white ${CATEGORY_META[event.category].dot}`}
-              />
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-serif text-xs font-bold tracking-wide text-stone-500">
-                  {event.date}
-                </span>
-                <span className="rounded-sm bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-500">
-                  {CATEGORY_META[event.category].label}
-                </span>
-                <a
-                  href={event.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="ml-auto text-[11px] text-emerald-800 underline-offset-4 hover:underline"
+      {expanded ? (
+        <div className="mt-4">
+          <div className="mb-4 flex flex-wrap gap-2">
+            {(
+              ["all", "project", "policy", "external", "china", "out"] as const
+            ).map((key) => {
+              const active = filter === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setFilter(key)}
+                  className={`rounded-full border px-3 py-1 text-xs transition ${
+                    active
+                      ? "border-ink bg-ink text-white"
+                      : "border-stone-300 bg-white text-stone-600 hover:border-ink hover:text-ink"
+                  }`}
                 >
-                  原文 ↗
-                </a>
-              </div>
-              <p className="mt-1 text-sm text-stone-800">{event.title}</p>
-              {event.note ? (
-                <p className="mt-0.5 text-xs leading-6 text-stone-400">{event.note}</p>
-              ) : null}
-            </li>
-          ))}
-        </ol>
-      )}
+                  {key === "all" ? "全部" : CATEGORY_META[key].label}
+                </button>
+              );
+            })}
+          </div>
+
+          {events.length === 0 ? (
+            <p className="rounded-md border border-dashed border-stone-300 px-4 py-6 text-sm text-stone-400">
+              该分类下暂无记录。
+            </p>
+          ) : (
+            <ol className="border-l-2 border-stone-300 pl-5">
+              {events.map((event, index) => (
+                <li
+                  key={`${event.date}-${index}`}
+                  className="relative pb-5 last:pb-0"
+                >
+                  <span
+                    className={`absolute top-1.5 -left-[26px] h-3 w-3 rounded-full border-2 bg-white ${CATEGORY_META[event.category].dot}`}
+                  />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-serif text-xs font-bold tracking-wide text-stone-500">
+                      {event.date}
+                    </span>
+                    <span className="rounded-sm bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-500">
+                      {CATEGORY_META[event.category].label}
+                    </span>
+                    <a
+                      href={event.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="ml-auto text-[11px] text-emerald-800 underline-offset-4 hover:underline"
+                    >
+                      原文 ↗
+                    </a>
+                  </div>
+                  <p className="mt-1 text-sm text-stone-800">{event.title}</p>
+                  {event.note ? (
+                    <p className="mt-0.5 text-xs leading-6 text-stone-400">
+                      {event.note}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      ) : null}
     </div>
   );
 }
