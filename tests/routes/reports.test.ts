@@ -81,13 +81,27 @@ function payload(issueLabel = "2026-w49") {  return {
             title: "专题",
             dek: "描述",
             status: "跟踪中",
-            events: [{ date: "11-24", title: "事件", category: "project" }],
+            events: [
+              {
+                date: "11-24",
+                title: "事件",
+                category: "project",
+                url: "https://example.com/e1",
+              },
+            ],
           },
           {
             title: "第二个专题",
             dek: "描述二",
             status: "观望",
-            events: [{ date: "11-25", title: "事件二", category: "external" }],
+            events: [
+              {
+                date: "11-25",
+                title: "事件二",
+                category: "external",
+                url: "https://example.com/e2",
+              },
+            ],
           },
         ],
       },
@@ -299,6 +313,19 @@ describe("report API", () => {
       .set("Origin", ORIGIN)
       .send(missingPointsUrl);
     expect(badPoint.status).toBe(400);
+
+    const missingEventUrl = payload() as unknown as {
+      sections: Array<{
+        topics?: Array<{ events: Array<Record<string, unknown>> }>;
+      }>;
+    };
+    const firstEvent = missingEventUrl.sections[1]?.topics?.[0]?.events[0];
+    if (firstEvent) delete firstEvent["url"];
+    const badEvent = await adminAgent
+      .post("/api/admin/countries/tz/reports")
+      .set("Origin", ORIGIN)
+      .send(missingEventUrl);
+    expect(badEvent.status).toBe(400);
   });
 
   it("deletes an issue", async () => {

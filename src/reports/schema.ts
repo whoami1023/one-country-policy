@@ -26,6 +26,7 @@ const eventSchema = z.object({
   title: z.string().trim().min(1).max(300),
   note: z.string().trim().max(1000).optional(),
   category: z.enum(["project", "policy", "external", "china", "out"]),
+  url: z.string().trim().url("原文链接需为完整 URL").max(500),
 });
 
 const topicSchema = z.object({

@@ -101,6 +101,14 @@ function TopicBlock({ topic, index }: { topic: Topic; index: number }) {
                 <span className="rounded-sm bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-500">
                   {CATEGORY_META[event.category].label}
                 </span>
+                <a
+                  href={event.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="ml-auto text-[11px] text-emerald-800 underline-offset-4 hover:underline"
+                >
+                  原文 ↗
+                </a>
               </div>
               <p className="mt-1 text-sm text-stone-800">{event.title}</p>
               {event.note ? (
